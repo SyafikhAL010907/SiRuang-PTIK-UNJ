@@ -189,10 +189,14 @@
 
 .sfd3-filter-bar {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 10px 16px;
+  width: 100%;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 10px;
   padding: 10px 16px;
   background: rgba(0, 0, 0, 0.4);
@@ -209,7 +213,7 @@
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   min-width: 0;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
 }
 
 .sfd3-filter-group svg {
@@ -236,10 +240,24 @@
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 
-@media (max-width: 639px) {
+.sfd3-filter-input[type="date"] {
+  min-width: 132px;
+  padding: 5px 10px 5px 12px;
+}
+
+.sfd3-filter-input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+select.sfd3-filter-input {
+  padding-right: 16px;
+}
+
+@media (max-width: 767px) {
   .sfd3-filter-bar {
     flex-direction: column;
-    flex-wrap: wrap;
     align-items: stretch;
     gap: 8px;
     padding: 10px 14px;
@@ -252,8 +270,8 @@
     margin-right: auto;
   }
   .sfd3-filter-input {
-    flex: 1;
-    max-width: 210px;
+    flex: 0 1 auto;
+    max-width: 220px;
     min-width: 0;
   }
 }
@@ -505,6 +523,10 @@
 .sfd3-map-wrap {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 700 / 400;
+  margin: 0 auto;
   border-radius: 40px;
   border: 2px solid #FFFFFF;
   backdrop-filter: blur(2px);
@@ -514,7 +536,7 @@
 .sfd3-svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .sfd3-hover-tip {
@@ -654,6 +676,10 @@
 .sfd3-rc-btn-secondary:hover { background: #f8fafc; }
 
 .sfd3-legend {
+  width: 100%;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
@@ -1231,6 +1257,13 @@
   .rf-lok-grid { grid-template-columns: 1fr 320px; }
 }
 
+.rf-lok-grid > div:first-child {
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 700 / 400;
+  margin: 0 auto;
+}
+
 .rf-lok-dl { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
 .rf-lok-box { border-radius: 16px; background: #0D0D0D; padding: 16px; color: #FFFFFF; }
 .rf-lok-dt { font-size: 12px; font-weight: 600; color: #B3B3B3; }
@@ -1252,7 +1285,7 @@
   flex-shrink: 0;
 }
 
-.rf-bk-wrap { max-width: 780px; margin: 0 auto; }
+.rf-bk-wrap { max-width: 700px; margin: 0 auto; }
 .rf-bk-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
 @media (min-width: 640px) { .rf-bk-grid { grid-template-columns: 1fr 1fr; } }
 
