@@ -1268,6 +1268,11 @@ select.sfd3-filter-input {
   background: #FFFFFF;
 }
 
+.is-lels-frame .sfd3-map-wrap,
+.is-lels-frame .rf-lok-grid > div:first-child {
+  border-radius: 24px;
+}
+
 .rf-lok-dl { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
 .rf-lok-box { border-radius: 16px; background: #0D0D0D; padding: 16px; color: #FFFFFF; }
 .rf-lok-dt { font-size: 12px; font-weight: 600; color: #B3B3B3; }

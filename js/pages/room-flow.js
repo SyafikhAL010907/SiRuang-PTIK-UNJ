@@ -94,6 +94,9 @@
     var params = new URLSearchParams(window.location.search);
     var pathMatch = window.location.pathname.match(/\/denah\/([^/]+)\/L(\d+)\//i);
     var building = ((pathMatch && pathMatch[1]) || params.get('building') || 'sfd').toLowerCase();
+    if (building === 'le' || building === 'ls') {
+      document.body.classList.add('is-lels-frame');
+    }
     var floor = (pathMatch && pathMatch[2]) || params.get('floor') || '3';
     var roomCode = params.get('room') || '';
     var pageName = (document.body.getAttribute('data-rf-page') || 'jadwal').toLowerCase();

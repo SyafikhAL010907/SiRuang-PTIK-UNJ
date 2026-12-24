@@ -80,6 +80,9 @@
   function initFloor() {
     var data = window.SiRuangFloorData;
     if (!data) return;
+    if (/^(le|ls)_/i.test(data.key || '')) {
+      document.body.classList.add('is-lels-frame');
+    }
 
     var mapWrap = document.getElementById('sfd3-map-wrap');
     var svgHolder = document.getElementById('sfd3-svg-holder');
