@@ -41,12 +41,14 @@ Struktur disusun mulai dari root `WebDesSiRuang/` ke dalam, disortir per folder 
 
 ```text
 WebDesSiRuang/
-├── index.html                  # Landing Page utama SiRuang
+├── index.html                  # Loading Screen pembuka (0%–100%) -> redirect ke landing.html
+├── landing.html                # Landing Page utama SiRuang
 ├── 404.html                    # Halaman 404 fallback GitHub Pages
 ├── README.md                   # Dokumentasi & alur sistem
 │
-├── pages/                      # Seluruh halaman (35 HTML + 1 root + 404)
-│   ├── login.html              # Halaman Masuk & Daftar
+├── pages/                      # Seluruh halaman (76 HTML di pages/ + 3 root = 79 HTML)
+│   ├── login.html              # Halaman Masuk (Login)
+│   ├── signup.html             # Halaman Daftar Akun (Sign Up)
 │   ├── admin/                  # Portal AdminDev (10 HTML)
 │   │   ├── admin-dev.html      # Panel utama AdminDev
 │   │   ├── accounts.html       # Manajemen Akun
@@ -62,17 +64,20 @@ WebDesSiRuang/
 │   │   ├── admin-le.html       # Dashboard Admin LE
 │   │   ├── admin-ls.html       # Dashboard Admin LS
 │   │   └── admin-sfd.html      # Dashboard Admin SFD
-│   ├── denah/                  # Denah interaktif (13 HTML)
-│   │   ├── le/                 # Gedung L Elektro (5 HTML)
+│   ├── denah/                  # Denah interaktif (13 HTML denah + 40 HTML 5-Step Room Flow)
+│   │   ├── le/                 # Gedung L Elektro (5 HTML denah + L1..L4/)
 │   │   │   ├── index.html      # Pilih lantai LE (1–4)
-│   │   │   └── lantai1..4.html # Denah LE Lt. 1–4 + 3D
-│   │   ├── ls/                 # Gedung L Sipil (5 HTML)
+│   │   │   ├── lantai1..4.html # Denah LE Lt. 1–4
+│   │   │   └── L1..L4/         # 5-Step Room Flow (jadwal, fasilitas, lokasi, booking)
+│   │   ├── ls/                 # Gedung L Sipil (5 HTML denah + L1..L4/)
 │   │   │   ├── index.html      # Pilih lantai LS (1–4)
-│   │   │   └── lantai1..4.html # Denah LS Lt. 1–4 + 3D
-│   │   └── sfd/                # Gedung SFD (3 HTML)
+│   │   │   ├── lantai1..4.html # Denah LS Lt. 1–4
+│   │   │   └── L1..L4/         # 5-Step Room Flow (jadwal, fasilitas, lokasi, booking)
+│   │   └── sfd/                # Gedung SFD (3 HTML denah + L3/, L8/)
 │   │       ├── index.html      # Pilih lantai SFD (3 & 8)
-│   │       ├── lantai3.html    # Denah SFD Lt. 3 (5-Step)
-│   │       └── lantai8.html    # Denah SFD Lt. 8 + 3D GLB
+│   │       ├── lantai3.html    # Denah SFD Lt. 3
+│   │       ├── lantai8.html    # Denah SFD Lt. 8
+│   │       └── L3/, L8/        # 5-Step Room Flow (jadwal, fasilitas, lokasi, booking)
 │   ├── dosen/                  # Portal Dosen (2 HTML)
 │   │   ├── index.html          # Dashboard Dosen Pengampu
 │   │   └── review.html         # Persetujuan Booking PJ
@@ -121,13 +126,14 @@ WebDesSiRuang/
 │   │       ├── le_1..4.js      # Data SVG LE Lantai 1–4
 │   │       ├── ls_1..4.js      # Data SVG LS Lantai 1–4
 │   │       └── sfd_3, sfd_8.js # Data SVG SFD Lantai 3 & 8
-│   └── pages/                  # Controller halaman (8 JS)
-│       ├── auth.js             # Slider auth & Captcha
+│   └── pages/                  # Controller halaman (9 JS)
+│       ├── auth.js             # Controller Login, Sign Up & Captcha
 │       ├── dashboard.js        # Controller Dashboard, routing multi-halaman & Back
 │       ├── denah.js            # Klik ruangan denah dasar
-│       ├── floor-view.js       # Controller 5-Step & 3D GLB
+│       ├── floor-view.js       # Controller denah lantai (le, ls, sfd/lantai8)
 │       ├── landing.js          # Interaksi Landing Page
 │       ├── relasi-modal.js     # Modal tambah/edit relasi mata kuliah
+│       ├── room-flow.js        # Controller halaman L<lantai>/{jadwal,fasilitas,lokasi,booking}.html
 │       ├── sfd-l3.js           # Controller SFD Lantai 3
 │       └── user.js             # Controller panel Role User
 │
@@ -151,17 +157,20 @@ WebDesSiRuang/
 
 ## 4. Penjelasan Detail Per File (Disortir Per Folder & Jenis File)
 
-### A. Halaman HTML (`25 File` — Disortir Per Folder)
+### A. Halaman HTML (`79 File` — Disortir Per Folder)
 
 #### 1) Root (`WebDesSiRuang/`)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
 |---|---|
-| `index.html` | **Landing Page Utama SiRuang (Publik)**. Berisi: **(1) AppLoader**: tirai batik animasi pembuka; **(2) Adaptive Navbar**: logo, link navigasi (*Beranda*, *Peta Kampus*, *Data Real-Time*, *Fitur*, *Cara Kerja*), tombol *Masuk*, serta drawer menu untuk Mobile; **(3) Hero Section**: headline utama, deskripsi singkat SiRuang, dan tombol CTA ke Login/Denah; **(4) Peta Kampus Interaktif**: peta kampus mode terang untuk Gedung SFD, Gedung LE, dan Gedung LS dengan indikator *You Are Here* berdenyut; **(5) Data Real-Time**: tab pilihan gedung dan slider ketersediaan ruangan; **(6) Showcase Responsive Website**: pratinjau video `Responsive.mp4` untuk tampilan Web, Tablet, & Mobile; **(7) Solusi Masalah**: 5 kartu ilustrasi permasalahan peminjaman ruang; **(8) Testimoni**: carousel 5 slot testimoni pengguna; **(9) Cara Kerja**: 4 langkah alur penggunaan (`Caker1..4.png`); **(10) Footer**: informasi hak cipta & tautan cepat. |
+| `index.html` | **Halaman Loading Screen Pembuka (Publik)**. Menampilkan animasi tirai batik **AppLoader** (`0%–100%`) beserta logo SiRuang, lalu otomatis mengarahkan pengguna ke `landing.html` setelah selesai memuat. |
+| `landing.html` | **Landing Page Utama SiRuang (Publik)**. Berisi: **(1) Adaptive Navbar**: logo, link navigasi (*Beranda*, *Data Real-Time*, *Fitur*, *Cara Kerja*), tombol *Masuk* (`pages/login.html`), serta drawer menu untuk Mobile; **(2) Hero Section**: headline utama, deskripsi singkat SiRuang, dan ilustrasi `GedungSFD.png`; **(3) Data Real-Time**: tab pilihan gedung dan slider ketersediaan ruangan + modal pratinjau denah; **(4) Showcase Responsive Website**: pratinjau video `Responsive.mp4`; **(5) Masalah yang Diselesaikan**: carousel kartu solusi; **(6) Fitur Utama SiRuang**: 4 kartu fitur utama; **(7) Cara Kerja**: 4 langkah alur penggunaan (`Caker1..4.png`); **(8) Footer**: informasi kontak & tautan cepat. |
+| `404.html` | **Halaman 404 Fallback GitHub Pages**. Menampilkan pesan halaman tidak ditemukan dengan tombol kembali ke `./landing.html`. |
 
 #### 2) Auth (`pages/`)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
 |---|---|
-| `pages/login.html` | **Halaman Masuk & Daftar Akun (AuthSlider 1:1)**. Terdiri dari 2 panel geser: **(1) Panel Masuk (Login)**: input email/identifier, password dengan toggle intip sandi, **Security Verification Captcha** penjumlahan acak, tombol *Masuk ke Sistem*, serta tombol shortcut akun demo; **(2) Panel Daftar (Sign Up)**: pilihan role (*Mahasiswa*, *PJ Kelas*, *Dosen*) yang menyesuaikan field NIP/NIM, Prodi, Angkatan, & Kelas secara dinamis, plus tombol switcher Mobile untuk berpindah antara form Login dan Daftar. |
+| `pages/login.html` | **Halaman Masuk (Login)**. Terdiri dari form Masuk (email/identifier, password dengan toggle intip sandi, **Security Verification Captcha** penjumlahan acak, tombol *Masuk ke Sistem*, shortcut akun demo), overlay desktop & switcher tab mobile yang menautkan langsung ke `pages/signup.html`, serta tombol kembali ke `landing.html`. |
+| `pages/signup.html` | **Halaman Daftar Akun (Sign Up)**. Terdiri dari form pendaftaran dengan pilihan role (*Mahasiswa*, *PJ Kelas*, *Dosen*) yang menyesuaikan field NIP/NIM, Prodi, Angkatan, & Kelas secara dinamis, overlay desktop & switcher tab mobile yang menautkan ke `pages/login.html`, serta redirect otomatis ke `login.html` setelah pendaftaran berhasil. |
 
 #### 3) Portal User / Mahasiswa (`pages/user/`)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
@@ -208,7 +217,8 @@ WebDesSiRuang/
 | `pages/denah/ls/lantai4.html` | **Denah Interaktif Gedung LS Lantai 4**. Struktur identik dengan `ls/lantai1.html` menggunakan data SVG & ruangan khusus Gedung LS Lantai 4 (`ls_4.js`). |
 | `pages/denah/sfd/index.html` | **Pemilih Lantai Gedung SFD**. Berisi tombol *Kembali* (mengingat halaman/tab asal), judul & deskripsi Gedung SFD Tower A, serta **2 Kartu Lantai Berlekuk** (*Lantai 3* & *Lantai 8*) dengan foto `PilihLantaiSFD/`. |
 | `pages/denah/sfd/lantai3.html` | **Denah Interaktif Gedung SFD Lantai 3 (Versi Utama 1:1)**. Berisi header + switcher *Mode Gelap / Mode Terang*, kontrol tanggal & filter jam, SVG denah interaktif (hover putih, panah rute lokasi hitam, penanda *You Are Here*), legenda 5 status, serta **5-Step Roomflow** lengkap (*Denah*, *Jadwal*, *Fasilitas + 3D GLB*, *Lokasi & Rute*, *Booking + Halaman Status Menunggu Persetujuan Dosen*). |
-| `pages/denah/sfd/lantai8.html` | **Denah Interaktif Gedung SFD Lantai 8**. Berisi header lantai, filter tanggal & jam, SVG denah Gedung SFD Lantai 8 (`sfd_8.js`), legenda 5 status, serta **5-Step Roomflow** lengkap dengan Viewer 3D `Ruang805SFD.glb`. |
+| `pages/denah/sfd/lantai8.html` | **Denah Interaktif Gedung SFD Lantai 8**. Berisi header lantai, filter tanggal & jam, SVG denah Gedung SFD Lantai 8 (`sfd_8.js`), legenda 5 status, serta link ke alur **5-Step Roomflow** (`L8/`). |
+| `pages/denah/<gedung>/L<lantai>/jadwal.html`, `fasilitas.html`, `lokasi.html`, `booking.html` *(40 file)* | **Halaman 5-Step Room Flow Terpisah** (untuk `sfd/L3`, `sfd/L8`, `le/L1..L4`, `ls/L1..L4`). Memecah langkah *Jadwal* (timeline 08.00–17.00), *Fasilitas* (akordeon + Viewer 3D `Ruang805SFD.glb`), *Lokasi* (peta rute *You Are Here*), dan *Booking* (form SKS + modal status persetujuan dosen) menjadi halaman HTML terpisah dengan rute bersih per lantai (`?room=<kode>`). |
 
 ---
 
@@ -220,8 +230,8 @@ WebDesSiRuang/
 | `css/variables.css` | Token desain global: warna utama (`#183449`, `#588CBC`, `#F8FAFB`), status ruangan, font `Plus Jakarta Sans`, radius, bayangan, dan kurva easing. |
 | `css/animations.css` | Keyframe dan class animasi untuk **AppLoader** (`.pl-*` tirai batik) serta efek kemunculan elemen saat scroll (`.reveal`). |
 | `css/components.css` | Komponen UI bersama: progress bar atas, tombol standar/outline, badge status, dan gaya dasar navbar landing. |
-| `css/landing.css` | Layout & styling Landing Page (`index.html`): Hero, Peta Kampus mode terang + denyut indikator, Data Real-Time slider, Showcase Video, Solusi Masalah, Testimoni, Cara Kerja, dan Footer. |
-| `css/auth.css` | Layout & styling halaman `login.html`: latar batik penuh, AuthSlider 2 panel geser, form input, Captcha box, dan switcher Mobile. |
+| `css/landing.css` | Layout & styling Loading Screen (`index.html`) dan Landing Page (`landing.html`): Hero, Data Real-Time slider, Showcase Video, Masalah yang Diselesaikan, Fitur Utama, Cara Kerja, dan Footer. |
+| `css/auth.css` | Layout & styling halaman `login.html` dan `signup.html`: latar batik penuh, panel form & overlay, Captcha box, dan switcher Mobile. |
 | `css/dashboard-base.css` | Kerangka utama seluruh dashboard: `.dash-shell`, `.dash-sidebar` (mode penuh, mini rail `80px`, edge toggle, floating tooltip), `.dash-topbar`, `.dash-shortcuts-grid`, `.denah-photo-grid`, dan `.chat-box`. |
 | `css/profile.css` | Styling halaman Setting Profile: `.prof-grid`, upload/hapus avatar, input readonly dengan ikon gembok, box link WhatsApp, `.prof-role-card`, `.prof-access-list`, serta `.mn-profile-extra` (Card Notifikasi & Keluar Akun untuk Web, Tablet, & Mobile). |
 | `css/user.css` | Styling khusus Role User: `.user-chat-shell`, gelembung pesan pengirim/penerima, `.user-modal-backdrop`, dan tombol Cari Admin Gedung. |
@@ -239,7 +249,7 @@ WebDesSiRuang/
 | Subfolder | File | Fungsi & Rincian Logika |
 |---|---|---|
 | `js/core/` | `animations.js` | IntersectionObserver untuk memicu kelas animasi `.reveal` dan animasi counter angka saat elemen terlihat di layar. |
-| `js/core/` | `loader.js` | Mengontrol animasi AppLoader tirai batik saat awal buka halaman hingga transisi keluar. |
+| `js/core/` | `loader.js` | Mengontrol animasi AppLoader tirai batik pada `index.html` (`0%–100%`) dan mengarahkan otomatis ke `landing.html` via `data-redirect`. |
 | `js/core/` | `mobile-nav.js` | Membangun BottomNav SVG + FAB sesuai role, merender panel Mobile (`Home`, `Denah`, `Chatlist`), Popup Menu Manajemen AdminDev, Card Extra Profile, serta sinkronisasi resize & history Back. |
 | `js/core/` | `navbar.js` | Mengatur Adaptive Navbar pada Landing Page (deteksi kontras `light`/`dark`) dan toggle drawer navigasi Mobile. |
 | `js/core/` | `profile.js` | Mengelola pratinjau unggah/hapus avatar di browser dan auto-generate tautan `https://wa.me/...` dari input Nomor HP. |
@@ -257,7 +267,8 @@ WebDesSiRuang/
 | `js/pages/` | `denah.js` | Handler interaksi klik dasar elemen ruangan pada SVG denah standar. |
 | `js/pages/` | `floor-view.js` | Controller universal halaman denah lantai (`le`, `ls`, `sfd/lantai8`): 5-Step Roomflow, filter tanggal/jam, zoom/pan denah, dan Viewer 3D GLB. |
 | `js/pages/` | `landing.js` | Controller Landing Page: tab gedung, slider data real-time, carousel testimoni, dan interaksi peta kampus. |
-| `js/pages/` | `sfd-l3.js` | Controller khusus SFD Lantai 3: toggle mode gelap/terang, panah rute *You Are Here*, 5-Step Roomflow, form booking, dan halaman status *Menunggu Persetujuan Dosen*. |
+| `js/pages/` | `room-flow.js` | Controller 4 halaman 5-Step Room Flow (`L<lantai>/{jadwal,fasilitas,lokasi,booking}.html`) yang membaca rute gedung & lantai otomatis dan memuat data lantai terkait. |
+| `js/pages/` | `sfd-l3.js` | Controller khusus SFD Lantai 3: toggle mode gelap/terang, interaksi pilih ruangan denah, dan navigasi ke `./L3/jadwal.html`. |
 | `js/pages/` | `user.js` | Controller khusus Role User (`pages/user/index.html`): switch panel, room chat, simulasi kirim pesan, modal template/admin gedung, dan `navHistory` Back. |
 
 ---

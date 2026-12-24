@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Ruangan — SiRuang</title>
+  <link rel="icon" href="../../../../assets/LogoSiRuangPolos.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../../../css/reset.css" />
+  <link rel="stylesheet" href="../../../../css/variables.css" />
+  <link rel="stylesheet" href="../../../../css/components.css" />
+  <link rel="stylesheet" href="../../../../css/profile.css" />
+  <link rel="stylesheet" href="../../../../css/sfd-floor.css" />
+</head>
+<body class="sfd3-page" data-rf-page="booking">
+  <div id="rf-overlay" class="rf-overlay" role="dialog" aria-modal="true">
+    <header class="rf-header">
+      <div>
+        <p id="rf-eyebrow" class="rf-eyebrow">RUANGAN</p>
+        <h2 id="rf-title" class="rf-title">Nama Ruangan</h2>
+      </div>
+      <button id="rf-close-btn" type="button" class="rf-close" aria-label="Tutup">✕</button>
+    </header>
+
+    <nav class="rf-stepper" aria-label="Langkah">
+      <div class="rf-stepper-list">
+        <button type="button" data-rf-step="0" class="rf-step-btn is-done"><span class="rf-step-circle">✓</span><span class="rf-step-label">Denah</span></button>
+        <span data-rf-line class="rf-step-line is-done"></span>
+        <button type="button" data-rf-step="1" class="rf-step-btn is-done"><span class="rf-step-circle">✓</span><span class="rf-step-label">Jadwal</span></button>
+        <span data-rf-line class="rf-step-line is-done"></span>
+        <button type="button" data-rf-step="2" class="rf-step-btn is-done"><span class="rf-step-circle">✓</span><span class="rf-step-label">Fasilitas</span></button>
+        <span data-rf-line class="rf-step-line is-done"></span>
+        <button type="button" data-rf-step="3" class="rf-step-btn is-done"><span class="rf-step-circle">✓</span><span class="rf-step-label">Lokasi</span></button>
+        <span data-rf-line class="rf-step-line is-done"></span>
+        <button type="button" data-rf-step="4" class="rf-step-btn is-active"><span class="rf-step-circle">5</span><span class="rf-step-label">Booking</span></button>
+      </div>
+    </nav>
+
+    <div class="rf-body">
+      <div id="rf-body-content" class="rf-container"></div>
+    </div>
+
+    <footer class="rf-footer">
+      <button id="rf-back-btn" type="button" class="rf-btn-outline">Kembali</button>
+      <button id="rf-next-btn" type="button" class="rf-btn-primary" hidden>Selesai</button>
+    </footer>
+  </div>
+
+  <script src="../../../../js/core/ui.js"></script>
+  <script src="../../../../js/pages/room-flow.js"></script>
+</body>
+</html>

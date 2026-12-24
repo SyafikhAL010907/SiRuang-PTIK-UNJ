@@ -68,6 +68,11 @@
           document.body.style.overflow = prevOverflow;
           document.documentElement.dataset.appLoaded = 'true';
           window.dispatchEvent(new Event('app:loaded'));
+          var redirectTarget = root.getAttribute('data-redirect');
+          if (redirectTarget) {
+            window.location.replace(redirectTarget);
+            return;
+          }
           root.setAttribute('data-exiting', 'true');
           setTimeout(function () {
             if (root.parentNode) root.parentNode.removeChild(root);

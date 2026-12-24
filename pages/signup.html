@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun — SiRuang</title>
+  <link rel="icon" href="../assets/LogoSiRuangPolos.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+
+<body class="auth-page">
+  <div id="top-loader" class="top-loader"></div>
+
+  <a href="../landing.html" class="auth-back-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7" />
+    </svg>
+    <span>Kembali ke Beranda</span>
+  </a>
+
+  <div class="auth-bg-photo"></div>
+  <div class="auth-bg-scrim"></div>
+  <div class="auth-bg-radial"></div>
+
+  <main id="auth-card" class="auth-card is-right-active">
+    <div class="auth-batik-overlay"></div>
+
+    <div class="auth-mobile-switch">
+      <a href="./login.html" class="auth-mobile-tab">Masuk</a>
+      <a href="./signup.html" class="auth-mobile-tab is-active">Daftar</a>
+    </div>
+
+    <section class="auth-form-pane auth-form-pane--signup">
+      <div class="auth-form-inner">
+        <div class="auth-form-box" style="padding:16px 0;">
+          <div>
+            <h1 class="auth-title">Daftar Akun</h1>
+            <p class="auth-subtitle" style="font-size:12px;">Pendaftaran akun baru memerlukan persetujuan admin.</p>
+          </div>
+
+          <form id="signup-form" class="auth-form auth-form--signup">
+            <div class="auth-field" style="gap:6px;">
+              <label class="auth-label">Daftar Sebagai</label>
+              <div class="auth-role-grid">
+                <button type="button" data-signup-role="mahasiswa" class="auth-role-btn is-active">Mahasiswa</button>
+                <button type="button" data-signup-role="pj_kelas" class="auth-role-btn">PJ Kelas</button>
+                <button type="button" data-signup-role="dosen" class="auth-role-btn">Dosen</button>
+              </div>
+            </div>
+
+            <div class="auth-field" style="gap:6px;">
+              <label class="auth-label">Nama Lengkap</label>
+              <div class="auth-input-group">
+                <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input type="text" required placeholder="Nama Lengkap Mahasiswa" class="auth-input" />
+              </div>
+            </div>
+
+            <div class="auth-field" style="gap:6px;">
+              <label id="signup-id-label" class="auth-label">NIM (Nomor Induk Mahasiswa)</label>
+              <div class="auth-input-group">
+                <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="9" x2="20" y2="9" />
+                  <line x1="4" y1="15" x2="20" y2="15" />
+                  <line x1="10" y1="3" x2="8" y2="21" />
+                  <line x1="16" y1="3" x2="14" y2="21" />
+                </svg>
+                <input id="signup-id-input" type="text" inputmode="numeric" required
+                  placeholder="Contoh: 1313620001 (Angka)" class="auth-input" />
+              </div>
+            </div>
+
+            <div id="signup-email-wrap" class="auth-field" style="gap:6px;" hidden>
+              <label class="auth-label">Alamat Email</label>
+              <div class="auth-input-group">
+                <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <input type="email" placeholder="nama@email.com" class="auth-input" />
+              </div>
+            </div>
+
+            <div id="signup-extra-pj" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" hidden>
+              <input type="text" placeholder="Kelas (cth: PTIK A)" class="auth-input" style="padding-left:18px;" />
+              <input type="text" placeholder="Program Studi" class="auth-input" style="padding-left:18px;" />
+            </div>
+
+            <div class="auth-field" style="gap:6px;">
+              <label class="auth-label">Kata Sandi</label>
+              <div class="auth-input-group">
+                <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" required placeholder="Minimal 8 karakter" class="auth-input" />
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit-signup">
+              <span>AJUKAN PENDAFTARAN</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="auth-overlay-container">
+      <div class="auth-overlay-track">
+        <div class="auth-overlay-panel auth-overlay-panel--left">
+          <div class="auth-overlay-logo-wrap">
+            <img src="../assets/LogoSiRuang.png" alt="Logo SiRuang" class="auth-overlay-logo" />
+          </div>
+          <div class="auth-overlay-cta-wrap">
+            <p class="auth-overlay-question">Sudah memiliki akun?</p>
+            <a href="./login.html" class="auth-overlay-btn">
+              <span>Masuk ke Akun</span>
+              <svg width="16" height="16" style="opacity:0.7;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/core/ui.js"></script>
+  <script src="../js/pages/auth.js"></script>
+</body>
+
+</html>

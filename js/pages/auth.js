@@ -157,7 +157,9 @@
         if (window.SiRuangUI) {
           window.SiRuangUI.showToast('Simulasi pendaftaran berhasil! Silakan masuk dengan akun demo.');
         }
-        setMode('login');
+        setTimeout(function () {
+          window.location.href = './login.html';
+        }, 500);
       });
     }
   }

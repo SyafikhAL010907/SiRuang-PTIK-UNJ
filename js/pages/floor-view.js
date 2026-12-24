@@ -225,7 +225,11 @@
             '<button type="button" id="sfd3-reset-map-btn" class="sfd3-rc-btn-secondary">Denah Penuh</button>' +
           '</div>' +
         '</div>';
-      document.getElementById('sfd3-open-flow-btn').addEventListener('click', function () { openRoomFlow(r); });
+      document.getElementById('sfd3-open-flow-btn').addEventListener('click', function () {
+        var keyParts = (data.key || 'sfd_8').split('_');
+        var flr = data.floor || keyParts[1] || '8';
+        window.location.href = './L' + encodeURIComponent(flr) + '/jadwal.html?room=' + encodeURIComponent(r.kode);
+      });
       document.getElementById('sfd3-reset-map-btn').addEventListener('click', function () {
         selectedCode = null;
         setZoom(null, svgHolder.querySelector('svg'));
