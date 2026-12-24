@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manajemen relasi mata kuliah, dosen pengampu, dan PJ kelas aktif di SiRuang UNJ." />
+  <title>Relasi Mata Kuliah — Admin Dev | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="admindev" data-page="relasi-mk">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="relasi-mk" aria-label="Panel relasi-mk">
+          <div class="ad-subview">
+            <header class="ad-topbar ad-s26">
+              <button type="button" data-dash-tab="home" data-nav-back class="ad-back-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                <span>Kembali ke Dashboard</span>
+              </button>
+              <button type="button" class="ad-btn-sm" data-action-toast="Data relasi mata kuliah disegarkan.">Segarkan</button>
+            </header>
+            <div class="ad-content">
+              <div class="ad-s65">
+                <div>
+                  <div class="ad-header-eyebrow"><div class="ad-eyebrow-bar"></div><span class="ad-eyebrow-label">Relasi Mata Kuliah</span></div>
+                  <h1 class="ad-title">Manajemen Relasi Mata Kuliah</h1>
+                  <p class="ad-subtitle">Kelola hubungan antar mata kuliah, dosen pengampu, dan penanggung jawab (PJ) kelas dalam sistem SiRuang.</p>
+                </div>
+                <button type="button" class="ad-btn-primary ad-s66" id="relasi-add">+ Tambah Relasi</button>
+              </div>
+              <div class="ad-card rt-card">
+<div class="rt-toolbar">
+  <span id="relasi-selected-pill" class="rt-pill">1 baris dipilih</span>
+  <span id="ad-relasi-count" class="rt-total">dari total 48 kelas aktif</span>
+  <button type="button" id="relasi-bulk-del" hidden class="ad-btn-sm is-reject">Hapus Terpilih</button>
+  <label class="rt-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="ad-relasi-search" placeholder="Cari dosen, PJ, atau matkul..." /></label>
+  <select class="rt-select" id="rt-prodi" aria-label="Prodi"><option value="">Semua Prodi</option><option>PTIK</option><option>PTE</option></select>
+  <select class="rt-select" id="rt-angkatan" aria-label="Angkatan"><option value="">Semua Angkatan</option><option>2024</option><option>2025</option><option>2026</option></select>
+  <button type="button" class="rt-filter" data-action-toast="Filter lanjutan belum tersedia."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M9 16v4"/></svg>Filter</button>
+</div>
+<div class="ad-table-wrap">
+<table class="rt-table">
+<thead><tr><th><input type="checkbox" id="relasi-check-all" class="rt-check rt-hide" aria-label="Pilih semua" /></th><th>Mata Kuliah &amp; Jadwal</th><th>Dosen Pengampu</th><th>PJ Kelas</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr data-prodi="PTIK" data-angkatan="2024">
+  <td><input type="checkbox" class="relasi-row-check rt-check" aria-label="Pilih Pemrograman Web" checked /></td>
+  <td><div class="rt-name">Pemrograman Web</div><div class="rt-sub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sen 08.00 · L-306</span></div></td>
+  <td><div class="rt-person"><span class="rt-avatar">DR</span><div><div class="rt-name">Dr. Rahmawati, M.T.</div><div class="rt-muted">NIDN: 0412098201</div></div></div></td>
+  <td><div class="rt-person rt-pj"><span class="rt-avatar">AP</span><div><div class="rt-name">Anita Patel</div><div class="rt-meta">NIM: 24050974012</div><div class="rt-meta">PTIK · 2024 · Kelas A</div></div></div></td>
+  <td><div class="rt-actions"><button type="button" title="Chat PJ" aria-label="Chat PJ" data-action-toast="Chat relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.2-4.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></button><button type="button" title="Edit Relasi" aria-label="Edit Relasi" data-action-toast="Edit relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button></div></td>
+</tr>
+<tr data-prodi="PTIK" data-angkatan="2024">
+  <td><input type="checkbox" class="relasi-row-check rt-check" aria-label="Pilih Pemrograman Web" /></td>
+  <td><div class="rt-name">Pemrograman Web</div><div class="rt-sub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sen 08.00 · L-306</span></div></td>
+  <td><div class="rt-person"><span class="rt-avatar">DR</span><div><div class="rt-name">Dr. Rahmawati, M.T.</div><div class="rt-muted">NIDN: 0412098201</div></div></div></td>
+  <td><div class="rt-person rt-pj"><span class="rt-avatar">AP</span><div><div class="rt-name">Anita Patel</div><div class="rt-meta">NIM: 24050974012</div><div class="rt-meta">PTIK · 2024 · Kelas A</div></div></div></td>
+  <td><div class="rt-actions"><button type="button" title="Chat PJ" aria-label="Chat PJ" data-action-toast="Chat relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.2-4.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></button><button type="button" title="Edit Relasi" aria-label="Edit Relasi" data-action-toast="Edit relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button></div></td>
+</tr>
+<tr data-prodi="PTIK" data-angkatan="2024">
+  <td><input type="checkbox" class="relasi-row-check rt-check" aria-label="Pilih Pemrograman Web" /></td>
+  <td><div class="rt-name">Pemrograman Web</div><div class="rt-sub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sen 08.00 · L-306</span></div></td>
+  <td><div class="rt-person"><span class="rt-avatar">DR</span><div><div class="rt-name">Dr. Rahmawati, M.T.</div><div class="rt-muted">NIDN: 0412098201</div></div></div></td>
+  <td><div class="rt-person rt-pj"><span class="rt-avatar">AP</span><div><div class="rt-name">Anita Patel</div><div class="rt-meta">NIM: 24050974012</div><div class="rt-meta">PTIK · 2024 · Kelas A</div></div></div></td>
+  <td><div class="rt-actions"><button type="button" title="Chat PJ" aria-label="Chat PJ" data-action-toast="Chat relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.2-4.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></button><button type="button" title="Edit Relasi" aria-label="Edit Relasi" data-action-toast="Edit relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button></div></td>
+</tr>
+<tr data-prodi="PTIK" data-angkatan="2024">
+  <td><input type="checkbox" class="relasi-row-check rt-check" aria-label="Pilih Pemrograman Web" /></td>
+  <td><div class="rt-name">Pemrograman Web</div><div class="rt-sub"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sen 08.00 · L-306</span></div></td>
+  <td><div class="rt-person"><span class="rt-avatar">DR</span><div><div class="rt-name">Dr. Rahmawati, M.T.</div><div class="rt-muted">NIDN: 0412098201</div></div></div></td>
+  <td><div class="rt-person rt-pj"><span class="rt-avatar">AP</span><div><div class="rt-name">Anita Patel</div><div class="rt-meta">NIM: 24050974012</div><div class="rt-meta">PTIK · 2024 · Kelas A</div></div></div></td>
+  <td><div class="rt-actions"><button type="button" title="Chat PJ" aria-label="Chat PJ" data-action-toast="Chat relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 20l1.2-4.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></button><button type="button" title="Edit Relasi" aria-label="Edit Relasi" data-action-toast="Edit relasi Pemrograman Web."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rt-footer">
+  <span>Tampilkan</span><select class="rt-select rt-size" aria-label="Data per halaman"><option>10</option><option>25</option><option>50</option></select><span>data per halaman</span>
+  <span class="rt-range">Menampilkan 1 - 5 dari 28 data</span>
+  <nav class="rt-pages" aria-label="Halaman"><button type="button" disabled aria-label="Sebelumnya">‹</button><button type="button" class="is-active" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><span>…</span><button type="button">10</button><button type="button" aria-label="Berikutnya">›</button></nav>
+</div>
+</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+  <script src="../../js/pages/relasi-modal.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Review Booking — SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+</head>
+<body class="dash-shell">
+
+  <div id="dash-sidebar-wrap" class="dash-sidebar-wrap">
+  <aside id="dash-sidebar" class="dash-sidebar">
+    <div class="dash-sidebar-full">
+      <div class="sb-hero-wrap">
+        <div class="sb-hero-card">
+          <div class="sb-hero-glow-1"></div>
+          <div class="sb-hero-glow-2"></div>
+          <div class="sb-hero-top">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Logo SiRuang" class="sb-hero-logo" />
+            <h4 class="sb-hero-welcome">Selamat Datang,<br /><span>Admin SiRuang!</span></h4>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;position:relative;z-index:2;">
+            <button type="button" data-dash-tab="chat" class="sb-unread-pill" style="flex:1;justify-content:center;border-radius:12px;"><span class="sb-unread-dot is-hot"></span><span>2 Respon</span></button>
+            <button type="button" data-ai-toggle style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(255,255,255,0.1);padding:5px 10px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:9px;font-weight:900;letter-spacing:0.05em;"><span>AI</span><span data-ai-track style="width:28px;height:14px;border-radius:9999px;background:#38BDF8;padding:2px;display:flex;justify-content:flex-end;transition:all 250ms ease;"><span style="width:10px;height:10px;border-radius:9999px;background:#fff;"></span></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-scroll">
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="position:relative;flex:1;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="sb-chat-search" type="text" placeholder="Cari user atau pesan..." style="width:100%;padding:8px 12px 8px 34px;background:#f8fafc;border:1px solid #f1f5f9;border-radius:14px;font-size:12px;font-weight:600;color:#334155;" />
+          </div>
+          <button type="button" data-action-toast="Mulai chat baru (Simulasi UI)." title="Mulai Chat Baru" style="width:34px;height:34px;border-radius:12px;background:#183449;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          </button>
+        </div>
+
+        <button type="button" data-action-toast="Mode Hapus chat (Simulasi UI)." style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;background:#fff;border:1px solid #f1f5f9;border-radius:12px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.12em;color:#64748b;box-shadow:0 1px 2px rgba(0,0,0,0.04);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          Mode Hapus
+        </button>
+
+        <div style="display:flex;gap:6px;padding:4px;background:rgba(241,245,249,0.7);border-radius:12px;">
+          <button type="button" data-sb-filter="all" style="flex:1;padding:6px 8px;border-radius:9px;font-size:10px;font-weight:900;background:#fff;color:#1e293b;box-shadow:0 1px 2px rgba(0,0,0,0.06);">Semua (3)</button>
+          <button type="button" data-sb-filter="unread" style="flex:1;padding:6px 8px;border-radius:9px;font-size:10px;font-weight:900;color:#64748b;">Belum Terbaca (2)</button>
+          <button type="button" data-sb-filter="read" style="flex:1;padding:6px 8px;border-radius:9px;font-size:10px;font-weight:900;color:#64748b;">Terbaca (1)</button>
+        </div>
+
+        <div class="sb-room-list">
+          <button type="button" data-sb-room-item data-sb-status="unread" data-open-partner="Raka Pratama (PJ Kelas)" class="sb-room-card">
+            <span class="sb-room-bar" aria-hidden="true"></span>
+            <div class="sb-room-avatar-wrap">
+              <img src="../../assets/LogoSiRuangPolos.png" alt="Raka Pratama" class="sb-room-avatar" />
+              <span class="sb-room-status-dot sb-room-status-dot--blue"></span>
+            </div>
+            <div class="sb-room-meta">
+              <div class="sb-room-top-row">
+                <div class="sb-room-name-wrap">
+                  <span class="sb-room-name">Raka Pratama</span>
+                  <span class="sb-room-badge">PJ</span>
+                </div>
+                <span class="sb-room-time">10:15</span>
+              </div>
+              <div class="sb-room-bottom-row">
+                <span class="sb-room-preview is-unread">Permisi, apakah R.301 kosong jam 10?</span>
+                <span class="sb-room-unread-badge sb-room-unread-badge--blue">1</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-sb-room-item data-sb-status="unread" data-open-partner="Dr. Andi Wijaya (Dosen)" class="sb-room-card">
+            <span class="sb-room-bar" aria-hidden="true"></span>
+            <div class="sb-room-avatar-wrap">
+              <img src="../../assets/LogoSiRuangPolos.png" alt="Dr. Andi Wijaya" class="sb-room-avatar" />
+              <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+            </div>
+            <div class="sb-room-meta">
+              <div class="sb-room-top-row">
+                <div class="sb-room-name-wrap">
+                  <span class="sb-room-name">Dr. Andi Wijaya</span>
+                  <span class="sb-room-badge">DOSEN</span>
+                </div>
+                <span class="sb-room-time">09:42</span>
+              </div>
+              <div class="sb-room-bottom-row">
+                <span class="sb-room-preview is-unread">Mohon konfirmasi jadwal kelas pengganti.</span>
+                <span class="sb-room-unread-badge sb-room-unread-badge--emerald">1</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-sb-room-item data-sb-status="read" data-open-partner="Nadia Putri (Mahasiswa)" class="sb-room-card">
+            <span class="sb-room-bar" aria-hidden="true"></span>
+            <div class="sb-room-avatar-wrap">
+              <img src="../../assets/LogoSiRuangPolos.png" alt="Nadia Putri" class="sb-room-avatar" />
+              <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+            </div>
+            <div class="sb-room-meta">
+              <div class="sb-room-top-row">
+                <div class="sb-room-name-wrap">
+                  <span class="sb-room-name">Nadia Putri</span>
+                  <span class="sb-room-badge">MHS</span>
+                </div>
+                <span class="sb-room-time">Kemarin</span>
+              </div>
+              <div class="sb-room-bottom-row">
+                <span class="sb-room-preview">Terima kasih infonya Admin!</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="sb-bottom-stack">
+        <button type="button" data-action-toast="Buat Pesan Broadcast (Simulasi UI)." style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;background:#183449;color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Buat Pesan
+        </button>
+        <a href="../login.html" class="sb-logout-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar Akun
+        </a>
+      </div>
+    </div>
+
+    <div class="dash-sidebar-mini" style="padding-top:30px;gap:10px;">
+      <img src="../../assets/LogoSiRuangPolos.png" alt="Logo SiRuang" style="width:40px;height:40px;object-fit:contain;flex-shrink:0;" />
+      <div style="width:32px;height:1px;background:#e2e8f0;margin:6px 0;flex-shrink:0;"></div>
+      <div style="flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:8px;scrollbar-width:none;">
+        <button type="button" data-dash-tab="home" class="sb-rail-square-btn" data-rail-eyebrow="NAVIGASI" data-rail-tip="Dashboard Overview" data-rail-sub="Kembali ke beranda dashboard" aria-label="Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <button type="button" data-open-partner="Raka Pratama (PJ Kelas)" class="sb-rail-avatar-btn" data-rail-tip="Raka Pratama (PJ)" data-rail-sub="Permisi, apakah R.301 kosong jam 10?" data-rail-badge="1 pesan baru" aria-label="Raka Pratama">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Raka" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--blue"></span>
+            <span class="sb-rail-unread sb-rail-unread--blue">1</span>
+          </div>
+        </button>
+        <button type="button" data-open-partner="Dr. Andi Wijaya (Dosen)" class="sb-rail-avatar-btn" data-rail-tip="Dr. Andi Wijaya (Dosen)" data-rail-sub="Mohon konfirmasi jadwal kelas pengganti." data-rail-badge="1 pesan baru" aria-label="Dr. Andi">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Andi" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+            <span class="sb-rail-unread sb-rail-unread--emerald">1</span>
+          </div>
+        </button>
+        <button type="button" data-open-partner="Nadia Putri (Mahasiswa)" class="sb-rail-avatar-btn" data-rail-tip="Nadia Putri (Mahasiswa)" data-rail-sub="Terima kasih infonya Admin!" aria-label="Nadia">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Nadia" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+          </div>
+        </button>
+      </div>
+      <div style="width:100%;padding:8px 8px 0;border-top:1px solid #f1f5f9;display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <a href="../login.html" class="sb-rail-square-btn sb-rail-square-btn--danger" data-rail-eyebrow="AKUN" data-rail-tip="Keluar Akun" data-rail-sub="Akhiri sesi masuk" aria-label="Keluar Akun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+  <div id="sb-rail-tooltip" class="sb-rail-tooltip" hidden></div>
+  <button type="button" data-toggle-sidebar class="sb-edge-toggle" aria-label="Tutup sidebar" aria-expanded="true" title="Tutup sidebar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg></button>
+  </div>
+
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <div class="dash-lane dash-topbar-inner">
+        <div class="dash-search-wrap">
+          <svg class="dash-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="dash-room-search" type="text" placeholder="Cari nama atau kode ruangan..." class="dash-search-input" />
+        </div>
+
+        <button type="button" data-dash-tab="profile" class="dash-profile-btn" title="Buka Profil">
+          <img src="../../assets/LogoSiRuangPolos.png" alt="Admin SiRuang" class="dash-profile-avatar" />
+          <div>
+            <span class="dash-profile-name">Admin SiRuang</span>
+            <span class="dash-profile-email">Admindev@gmail.com</span>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="home">
+          <div class="dash-header-block">
+            <div class="dash-eyebrow-row">
+              <div class="dash-eyebrow-bar"></div>
+              <span class="dash-eyebrow-text">Admin Review</span>
+            </div>
+            <h2 class="dash-welcome-title">Selamat Datang, Admin SiRuang!</h2>
+            <p class="dash-welcome-sub">Tinjauan akhir pengajuan peminjaman ruangan #BK-003.</p>
+          </div>
+          <div class="pj-ready-banner" style="border-color:#cbd5e1;">
+            <div>
+              <h3 style="font-size:16px;font-weight:800;color:#183449;">Pengajuan #BK-003 — Gedung L Sipil (LS-104)</h3>
+              <p style="font-size:13px;color:#475569;margin-top:4px;">Dimas Arya (PJ Kelas) • 18 Des 2026 (08:00–09:40 WIB)</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-success" data-action-toast="Booking BK-003 disetujui Admin (Simulasi)">Setujui</button>
+              <button type="button" class="btn-danger" data-action-toast="Booking BK-003 ditolak Admin (Simulasi)">Tolak</button>
+              <a href="./admin-dev.html" class="btn-outline">← Kembali</a>
+            </div>
+          </div>
+          <div class="dash-shortcuts-grid">
+            <a href="./admin-dev.html" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="dash-shortcut-meta"><span class="dash-shortcut-title">Manajemen Booking</span><span class="dash-shortcut-sub">Kelola seluruh pengajuan</span></div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./admin-dev.html" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <div class="dash-shortcut-meta"><span class="dash-shortcut-title">Manajemen Akun</span><span class="dash-shortcut-sub">7 akun terdaftar</span></div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./registration.html" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div class="dash-shortcut-meta"><span class="dash-shortcut-title">Verifikasi Registrasi</span><span class="dash-shortcut-sub">2 pendaftar baru</span></div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./review.html" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+              <div class="dash-shortcut-meta"><span class="dash-shortcut-title">Review Booking</span><span class="dash-shortcut-sub">Buka halaman review</span></div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+          <div class="denah-grid-section">
+            <div class="denah-grid-head">
+              <div class="denah-grid-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                <h3>Denah Gedung</h3>
+              </div>
+              <span class="denah-grid-count">3 Gedung</span>
+            </div>
+            <div class="denah-photo-grid">
+              <a href="../denah/sfd/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungSFD.png" alt="Gedung SFD Tower A" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung SFD Tower A</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+              <a href="../denah/ls/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungLSipil.png" alt="Gedung L Sipil" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung L Sipil</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+              <a href="../denah/le/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungLElektro.png" alt="Gedung L Elektro" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung L Elektro</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section data-dash-panel="chat" hidden>
+          <div class="chat-box">
+            <div class="chat-header">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img src="../../assets/LogoSiRuangPolos.png" alt="Admin UNJ" style="width:40px;height:40px;border-radius:9999px;border:1px solid #e2e8f0;background:#fff;" />
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <h2 id="dash-chat-partner-name" style="font-size:15px;font-weight:900;color:#1e293b;letter-spacing:-0.01em;">Admin UNJ</h2>
+                  <span id="dash-chat-partner-role" class="chat-official-badge">OFFICIAL</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" data-action-toast="Pencarian pesan di room chat." class="chat-close-btn" title="Cari Pesan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <div class="chat-more-wrap">
+                  <button type="button" data-chat-more-btn class="chat-close-btn" title="Opsi Lainnya" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>
+                  </button>
+                  <div class="chat-more-dropdown" data-chat-more-menu hidden>
+                    <button type="button" data-mark-unread class="chat-more-item">Tandai belum dibaca</button>
+                  </div>
+                </div>
+                <button type="button" data-dash-tab="home" data-nav-back class="chat-close-btn" title="Tutup Chat">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="dash-chat-messages" class="chat-messages"></div>
+            <div class="chat-composer-wrap">
+              <div class="chat-tpl-row">
+                <button type="button" data-open-template class="chat-tpl-btn" title="Template Jawaban">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                  <span>TEMPLATE</span>
+                </button>
+                <div class="chat-tpl-dashed" data-open-template role="button" tabindex="0">
+                  <p>SILAKAN PILIH TEMPLATE UNTUK MEMPERCEPAT BALASAN</p>
+                </div>
+              </div>
+              <form id="dash-chat-form" class="chat-input-bar">
+                <button type="button" data-action-toast="Lampirkan file (Simulasi UI)." class="chat-attach-btn" title="Lampirkan file">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                </button>
+                <input id="dash-chat-input" type="text" placeholder="Type your message or select template..." class="chat-input-field" />
+                <button type="submit" class="chat-send-circle" title="Kirim pesan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>        <section data-dash-panel="profile" hidden>
+        <div class="prof-wrap">
+          <div class="prof-header">
+            <button type="button" data-dash-tab="home" class="prof-back-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Kembali ke Dashboard
+            </button>
+            <div>
+              <h1 class="prof-title">Setting Profile</h1>
+              <p class="prof-subtitle">Kelola informasi akun, peran, dan data profil Anda sebagai pengelola sistem.</p>
+            </div>
+          </div>
+
+          <div class="prof-grid">
+            <form data-profile-form class="prof-card">
+              <div class="prof-card-head">
+                <h2 class="prof-card-title">Informasi Profil</h2>
+                <p class="prof-card-desc">Pastikan data diri Anda selalu terbaru.</p>
+              </div>
+
+              <div class="prof-avatar-section">
+                <div class="prof-avatar-row">
+                  <div class="prof-avatar-box">
+                    <div class="prof-avatar-circle">
+                      <img data-prof-avatar-img data-default-src="../../assets/LogoSiRuangPolos.png" src="../../assets/LogoSiRuangPolos.png" alt="Foto profil" class="prof-avatar-img" />
+                    </div>
+                    <span class="prof-avatar-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+                  </div>
+                  <div class="prof-avatar-actions">
+                    <label class="prof-upload-btn">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      <span>Ubah Foto</span>
+                      <input type="file" data-prof-file accept="image/png,image/jpeg" style="display:none;" />
+                    </label>
+                    <button type="button" data-prof-del-avatar class="prof-delete-btn" hidden>Hapus</button>
+                  </div>
+                </div>
+                <p class="prof-avatar-hint">Format: PNG, JPG, JPEG (Maksimal 1 MB, 1 titik ekstensi).</p>
+              </div>
+
+              <div class="prof-fields">
+                <div class="prof-field">
+                  <label class="prof-label">Nama Lengkap</label>
+                  <input type="text" required value="Admin UNJ" class="prof-input" />
+                </div>
+
+                <div class="prof-field">
+                  <label class="prof-label">Email Pengelola</label>
+                  <input type="email" value="Admindev@gmail.com" class="prof-input" />
+                </div>
+
+                <div class="prof-field">
+                  <label class="prof-label">Nomor Induk Pegawai (NIP)</label>
+                  <div class="prof-input-wrap">
+                    <input type="text" value="198501012010121001" readonly class="prof-input prof-input--readonly" />
+                    <span class="prof-lock-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  </div>
+                  <p class="prof-hint">Diambil dari data akun dan dipakai untuk login, jadi tidak bisa diubah di sini.</p>
+                </div>
+
+                <div class="prof-field"><label class="prof-label">Fakultas / Unit</label><input type="text" value="Fakultas Teknik" class="prof-input" /></div>
+
+                <div class="prof-field">
+                  <label class="prof-label">
+                    <span>Nomor HP</span>
+                    <span class="prof-label-sub">Terhubung ke WhatsApp</span>
+                  </label>
+                  <input type="tel" data-prof-phone value="081234567890" placeholder="0812 3456 7890" class="prof-input" />
+                  <p class="prof-hint">Boleh diawali 08, +62, atau 62.</p>
+
+                  <div class="prof-wa-box">
+                    <div class="prof-wa-top">
+                      <span class="prof-wa-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Link WhatsApp</span>
+                      <span data-prof-wa-badge class="prof-wa-badge">Aktif</span>
+                    </div>
+                    <a data-prof-wa-link href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="prof-wa-link">
+                      <span>https://wa.me/6281234567890</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                    <span data-prof-wa-empty class="prof-hint" hidden>Masukkan nomor HP untuk membuat link WhatsApp otomatis</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="prof-save-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Simpan Perubahan</span>
+              </button>
+            </form>
+
+            <div class="prof-right-stack">
+              <div class="prof-card prof-role-card">
+                <div class="prof-role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="prof-role-body">
+                  <div class="prof-role-head">
+                    <h2 class="prof-card-title">Peran Anda</h2>
+                    <span class="prof-role-pill">Administrator</span>
+                  </div>
+                  <p class="prof-role-desc">Sebagai pengelola SiRuang, Anda memiliki akses untuk mengatur status ruangan, membalas live chat, mengelola auto-reply AI, dan memantau laporan peminjaman.</p>
+                  <p class="prof-role-note">Login dengan NIP <strong>198501012010121001</strong></p>
+                </div>
+              </div>
+
+              <div class="prof-card">
+                <div class="prof-card-head" style="border:0;padding-bottom:0;margin-bottom:8px;">
+                  <h2 class="prof-card-title">Akses &amp; Fitur</h2>
+                  <p class="prof-card-desc">Hak akses yang aktif pada akun pengelola Anda.</p>
+                </div>
+                <ul class="prof-access-list">
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Kelola ruangan</span>
+                    <span class="prof-access-desc">Atur status ruangan dan booking pada denah gedung.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Live chat & broadcast</span>
+                    <span class="prof-access-desc">Balas chat mahasiswa/dosen dan kirim informasi.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">AI engine auto-reply</span>
+                    <span class="prof-access-desc">Atur balasan otomatis SiRuang.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Laporan & riwayat</span>
+                    <span class="prof-access-desc">Lihat riwayat peminjaman dan aktivitas sistem.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="dash-mobile-nav">
+    <button type="button" data-dash-tab="home" class="dash-mobile-btn is-active">Review</button>
+  </nav>
+
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+</body>
+</html>
+

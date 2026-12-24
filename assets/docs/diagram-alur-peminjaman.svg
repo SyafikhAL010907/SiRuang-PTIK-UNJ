@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFB"/>
+      <stop offset="100%" stop-color="#EFF4F9"/>
+    </linearGradient>
+    <filter id="sh2" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#183449" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#588CBC"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="680" rx="24" fill="url(#bg2)"/>
+
+  <!-- Title -->
+  <text x="560" y="40" text-anchor="middle" font-size="20" font-weight="900" fill="#183449">DIAGRAM 2 — ALUR DENAH 5-STEP ROOMFLOW, PEMINJAMAN &amp; PUSAT KENDALI ADMINDEV</text>
+  <text x="560" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#64748B">Alur interaktif peminjaman ruangan (Denah -> 5-Step -> ACC -> Check-in) serta fitur manajemen sistem AdminDev</text>
+
+  <!-- SECTION 1: DENAH & 5-STEP ROOMFLOW -->
+  <rect x="32" y="84" width="1056" height="194" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#sh2)"/>
+  <rect x="48" y="98" width="286" height="26" rx="13" fill="#183449"/>
+  <text x="191" y="115" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">1. EKSPLORASI DENAH &amp; 5-STEP ROOMFLOW</text>
+
+  <!-- Gedung -> Lantai -> 5 Steps -->
+  <rect x="48" y="140" width="135" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="115" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#183449">Pilih Gedung</text>
+  <text x="115" y="188" text-anchor="middle" font-size="10.5" fill="#64748B">LE (Lt. 1–4)</text>
+  <text x="115" y="205" text-anchor="middle" font-size="10.5" fill="#64748B">LS (Lt. 1–4)</text>
+  <text x="115" y="222" text-anchor="middle" font-size="10.5" fill="#64748B">SFD (Lt. 3 &amp; 8)</text>
+  <text x="115" y="242" text-anchor="middle" font-size="9.5" font-weight="700" fill="#588CBC">pages/denah/</text>
+
+  <path d="M 183 197 H 207" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="211" y="140" width="135" height="114" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="278" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">Step 1: Denah</text>
+  <text x="278" y="190" text-anchor="middle" font-size="10.5" fill="#475569">SVG Interaktif</text>
+  <text x="278" y="207" text-anchor="middle" font-size="10.5" fill="#475569">Filter Tanggal &amp; Jam</text>
+  <text x="278" y="224" text-anchor="middle" font-size="10.5" fill="#475569">Mode Gelap / Terang</text>
+  <text x="278" y="242" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563EB">Klik Ruangan</text>
+
+  <path d="M 346 197 H 370" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="374" y="140" width="135" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="441" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#183449">Step 2: Jadwal</text>
+  <text x="441" y="192" text-anchor="middle" font-size="10.5" fill="#64748B">Jadwal SIAKAD</text>
+  <text x="441" y="209" text-anchor="middle" font-size="10.5" fill="#64748B">Slot Kosong &amp; SKS</text>
+  <text x="441" y="226" text-anchor="middle" font-size="10.5" fill="#64748B">Status Ruangan</text>
+
+  <path d="M 509 197 H 533" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="537" y="140" width="145" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="609" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#183449">Step 3: Fasilitas</text>
+  <text x="609" y="192" text-anchor="middle" font-size="10.5" fill="#64748B">Kapasitas &amp; Alat</text>
+  <text x="609" y="209" text-anchor="middle" font-size="10.5" fill="#64748B">Viewer 3D GLB</text>
+  <text x="609" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#588CBC">Ruang805SFD.glb</text>
+
+  <path d="M 682 197 H 706" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="710" y="140" width="145" height="114" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="782" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#183449">Step 4: Lokasi</text>
+  <text x="782" y="192" text-anchor="middle" font-size="10.5" fill="#64748B">Peta Arah &amp; Rute</text>
+  <text x="782" y="209" text-anchor="middle" font-size="10.5" fill="#64748B">Panah Menuju Ruang</text>
+  <text x="782" y="226" text-anchor="middle" font-size="10.5" fill="#64748B">Pin "You Are Here"</text>
+
+  <path d="M 855 197 H 879" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="883" y="140" width="185" height="114" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="975" y="170" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Step 5: Booking</text>
+  <text x="975" y="192" text-anchor="middle" font-size="10.5" fill="#047857">Form Pengajuan PJ</text>
+  <text x="975" y="209" text-anchor="middle" font-size="10.5" fill="#047857">Matkul, SKS &amp; Dosen</text>
+  <text x="975" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">Status: Waiting ACC</text>
+
+  <!-- Arrow Down from Step 5 to Section 2 -->
+  <path d="M 975 254 V 298 H 148 V 322" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <!-- SECTION 2: VERIFIKASI & CHECK-IN -->
+  <rect x="32" y="306" width="1056" height="162" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#sh2)"/>
+  <rect x="48" y="320" width="268" height="26" rx="13" fill="#059669"/>
+  <text x="182" y="337" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">2. VERIFIKASI, ACC &amp; CHECK-IN RUANGAN</text>
+
+  <rect x="48" y="362" width="215" height="86" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <text x="155" y="390" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Dalam Pengajuan (Kuning)</text>
+  <text x="155" y="410" text-anchor="middle" font-size="10.5" fill="#B45309">Menunggu keputusan Dosen</text>
+  <text x="155" y="427" text-anchor="middle" font-size="10.5" fill="#B45309">&amp; Admin Gedung terkait</text>
+
+  <path d="M 263 405 H 302" fill="none" stroke="#588CBC" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <rect x="306" y="362" width="225" height="86" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="418" y="388" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">Persetujuan Dosen &amp; Admin</text>
+  <text x="418" y="408" text-anchor="middle" font-size="10.5" fill="#475569">dosen/review.html (ACC / Tolak)</text>
+  <text x="418" y="425" text-anchor="middle" font-size="10.5" fill="#475569">admin/review.html (Lintas Gedung)</text>
+
+  <path d="M 531 405 H 570" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="574" y="362" width="225" height="86" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="686" y="388" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">Check-in PJ Kelas</text>
+  <text x="686" y="408" text-anchor="middle" font-size="10.5" fill="#475569">pages/pj/index.html</text>
+  <text x="686" y="425" text-anchor="middle" font-size="10.5" fill="#475569">Menu Check-in &amp; Riwayat Booking</text>
+
+  <path d="M 799 405 H 838" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="842" y="362" width="226" height="86" rx="14" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="955" y="388" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">Ruangan Digunakan (Merah)</text>
+  <text x="955" y="408" text-anchor="middle" font-size="10.5" fill="#E11D48">Status aktif di Denah Lantai</text>
+  <text x="955" y="425" text-anchor="middle" font-size="10.5" fill="#E11D48">hingga jam kuliah selesai</text>
+
+  <!-- SECTION 3: PUSAT KENDALI ADMINDEV -->
+  <rect x="32" y="492" width="1056" height="162" rx="22" fill="#183449" filter="url(#sh2)"/>
+  <rect x="48" y="506" width="290" height="26" rx="13" fill="#588CBC"/>
+  <text x="193" y="523" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">3. PUSAT KENDALI ADMINDEV (admin-dev.html)</text>
+
+  <rect x="48" y="548" width="160" height="86" rx="14" fill="#FFFFFF"/>
+  <text x="128" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#183449">Konfigurasi Role</text>
+  <text x="128" y="596" text-anchor="middle" font-size="10" fill="#64748B">Tabel CRUD Switch</text>
+  <text x="128" y="612" text-anchor="middle" font-size="10" fill="#64748B">Superadmin s/d Mhs</text>
+
+  <rect x="220" y="548" width="160" height="86" rx="14" fill="#FFFFFF"/>
+  <text x="300" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#183449">Manajemen Akun</text>
+  <text x="300" y="596" text-anchor="middle" font-size="10" fill="#64748B">ACC Registrasi Baru</text>
+  <text x="300" y="612" text-anchor="middle" font-size="10" fill="#64748B">&amp; Kelola User Aktif</text>
+
+  <rect x="392" y="548" width="160" height="86" rx="14" fill="#FFFFFF"/>
+  <text x="472" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#183449">Relasi Mata Kuliah</text>
+  <text x="472" y="596" text-anchor="middle" font-size="10" fill="#64748B">Matkul, Kelas, Dosen</text>
+  <text x="472" y="612" text-anchor="middle" font-size="10" fill="#64748B">&amp; PJ Kelas Terhubung</text>
+
+  <rect x="564" y="548" width="160" height="86" rx="14" fill="#FFFFFF"/>
+  <text x="644" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#183449">Monitoring Booking</text>
+  <text x="644" y="596" text-anchor="middle" font-size="10" fill="#64748B">Filter 8 Status +</text>
+  <text x="644" y="612" text-anchor="middle" font-size="10" fill="#64748B">Ekspor Laporan Excel</text>
+
+  <rect x="736" y="548" width="160" height="86" rx="14" fill="#FFFFFF"/>
+  <text x="816" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#183449">Import SIAKAD</text>
+  <text x="816" y="596" text-anchor="middle" font-size="10" fill="#64748B">Unggah Excel/CSV</text>
+  <text x="816" y="612" text-anchor="middle" font-size="10" fill="#64748B">Jadwal Resmi Kuliah</text>
+
+  <rect x="908" y="548" width="160" height="86" rx="14" fill="#0F2537" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="988" y="576" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Bless Chat &amp; AI</text>
+  <text x="988" y="596" text-anchor="middle" font-size="10" fill="#BAE6FD">Broadcast Pengumuman</text>
+  <text x="988" y="612" text-anchor="middle" font-size="10" fill="#BAE6FD">&amp; Auto-Response AI</text>
+</svg>

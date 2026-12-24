@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Riwayat dan monitoring pengajuan peminjaman ruangan perkuliahan untuk PJ Kelas SiRuang UNJ." />
+  <title>Riwayat Pengajuan — PJ Kelas | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/pj.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="pj" data-page="bookings">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="bookings" aria-label="Panel bookings">
+          <div class="pj-subview">
+            <div class="mn-booking-mobile-header">
+              <div class="mn-curved-glow"></div>
+              <div class="pj-s22">
+                <div class="pj-s23">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                  <span class="pj-s24">Reservasi Ruangan</span>
+                </div>
+                <button class="pj-s25" type="button" data-action-toast="Data booking disegarkan." title="Segarkan" aria-label="Segarkan">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </button>
+              </div>
+              <h2 class="pj-s26">Riwayat &amp; Pengajuan Booking</h2>
+              <p class="pj-s27">Pantau status verifikasi peminjaman ruangan perkuliahan Anda.</p>
+            </div>
+            <header class="pj-subview-header">
+              <div class="pj-subview-header-inner">
+                <button type="button" data-dash-tab="home" data-nav-back class="pj-subview-back" title="Kembali ke Dashboard" aria-label="Kembali ke Dashboard">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                  <span>Kembali ke Dashboard</span>
+                </button>
+                <div class="pj-subview-title-row">
+                  <div class="pj-subview-title-group">
+                    <div class="pj-subview-eyebrow">
+                      <span class="pj-subview-badge">PJ Kelas</span>
+                      <span class="pj-subview-gedung">Peminjaman Ruangan</span>
+                    </div>
+                    <h1 class="pj-subview-title">Riwayat Pengajuan Peminjaman</h1>
+                  </div>
+
+                  <div class="pj-subview-actions">
+                    <button type="button" class="pj-btn-excel" data-action-toast="Ekspor Excel Riwayat_Booking_PJ_Kelas.xlsx berhasil (Simulasi).">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
+                      <span>Ekspor Excel</span>
+                    </button>
+                    <button type="button" class="pj-subview-icon-btn" data-action-toast="Riwayat peminjaman diperbarui." title="Segarkan data" aria-label="Segarkan data">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    </button>
+                    <a href="../denah/sfd/index.html" class="pj-btn-primary-sm">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      <span>Ajukan Peminjaman</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div class="pj-subview-main">
+              <div class="pj-filter-bar">
+                <div class="pj-search-wrap">
+                  <svg class="pj-s28" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="pj-history-search" type="text" placeholder="Cari mata kuliah, ruangan, atau dosen..." class="pj-search-input" />
+                </div>
+                <div class="pj-filter-pills">
+                  <button type="button" class="pj-pill is-active" data-pj-filter="all">Semua Status</button>
+                  <button type="button" class="pj-pill" data-pj-filter="menunggu">Menunggu</button>
+                  <button type="button" class="pj-pill" data-pj-filter="terjadwal">Terjadwal</button>
+                  <button type="button" class="pj-pill" data-pj-filter="berlangsung">Berlangsung</button>
+                  <button type="button" class="pj-pill" data-pj-filter="selesai">Selesai</button>
+                  <button type="button" class="pj-pill" data-pj-filter="ditolak">Ditolak</button>
+                </div>
+              </div>
+
+              <div class="pj-cards-grid" id="pj-history-grid">
+                <div class="pj-card pj-history-card" data-status="terjadwal" data-search="r.301 basis data lanjut dr. hendra wijaya gedung sfd">
+                  <div>
+                    <div class="pj-card-top pj-s29">
+                      <div>
+                        <div class="pj-s30">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                          <span>Gedung SFD · R.301</span>
+                        </div>
+                        <h4 class="pj-s31">Basis Data Lanjut (PTIK A)</h4>
+                      </div>
+                      <div class="pj-s32">
+                        <span class="pj-status-pill is-blue">Siap Check-in</span>
+                        <span class="pj-s33">
+                          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                          Bersyarat
+                        </span>
+                      </div>
+                    </div>
+                    <div class="pj-meta-list pj-s34">
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>2026-12-17</span>
+                      </div>
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>10:00 - 11:40 WIB (3 SKS)</span>
+                      </div>
+                    </div>
+                    <div class="pj-approval-box">
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Dosen: <strong class="pj-s36">Dr. Hendra Wijaya</strong></span>
+                        <span class="pj-status-pill is-emerald pj-s37">Disetujui</span>
+                      </div>
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Admin: <strong class="pj-s36">Gedung SFD</strong></span>
+                        <span class="pj-status-pill is-emerald pj-s37">Terjadwal</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pj-card-footer">
+                    <button type="button" class="pj-checkin-btn pj-s38" data-action-toast="Check-in Ruang R.301 berhasil dicatat (Simulasi)!">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Check-in Ruangan</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pj-card pj-history-card" data-status="berlangsung" data-search="r.802 pemrograman web lanjut dr. rina kusuma gedung sfd">
+                  <div>
+                    <div class="pj-card-top pj-s29">
+                      <div>
+                        <div class="pj-s30">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                          <span>Gedung SFD · R.802</span>
+                        </div>
+                        <h4 class="pj-s31">Pemrograman Web Lanjut (PTIK A)</h4>
+                      </div>
+                      <span class="pj-status-pill is-emerald">Berlangsung</span>
+                    </div>
+                    <div class="pj-meta-list pj-s34">
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>2026-12-18</span>
+                      </div>
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>08:00 - 09:40 WIB (2 SKS)</span>
+                      </div>
+                    </div>
+                    <div class="pj-approval-box">
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Dosen: <strong class="pj-s36">Dr. Rina Kusuma</strong></span>
+                        <span class="pj-status-pill is-emerald pj-s37">Disetujui</span>
+                      </div>
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Admin: <strong class="pj-s36">Gedung SFD</strong></span>
+                        <span class="pj-status-pill is-emerald pj-s37">Aktif</span>
+                      </div>
+                    </div>
+                    <div class="pj-s39">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Ruangan sedang digunakan — presensi sudah dikonfirmasi.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pj-card pj-history-card" data-status="menunggu" data-search="r.303 jaringan komputer ir. budi santoso gedung sfd">
+                  <div>
+                    <div class="pj-card-top pj-s29">
+                      <div>
+                        <div class="pj-s30">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                          <span>Gedung SFD · R.303</span>
+                        </div>
+                        <h4 class="pj-s31">Jaringan Komputer (PTIK A)</h4>
+                      </div>
+                      <span class="pj-status-pill is-amber">Menunggu</span>
+                    </div>
+                    <div class="pj-meta-list pj-s34">
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>2026-12-21</span>
+                      </div>
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>13:00 - 14:40 WIB (2 SKS)</span>
+                      </div>
+                    </div>
+                    <div class="pj-approval-box">
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Dosen: <strong class="pj-s36">Ir. Budi Santoso</strong></span>
+                        <span class="pj-status-pill is-amber pj-s37">Menunggu</span>
+                      </div>
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Admin: <strong class="pj-s36">Gedung SFD</strong></span>
+                        <span class="pj-status-pill is-slate pj-s37">Menunggu</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pj-card pj-history-card" data-status="ditolak" data-search="r.805 sistem operasi dr. ahmad fauzi gedung sfd">
+                  <div>
+                    <div class="pj-card-top pj-s29">
+                      <div>
+                        <div class="pj-s30">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                          <span>Gedung SFD · R.805</span>
+                        </div>
+                        <h4 class="pj-s31">Sistem Operasi (PTIK A)</h4>
+                      </div>
+                      <span class="pj-status-pill is-rose">Ditolak</span>
+                    </div>
+                    <div class="pj-meta-list pj-s34">
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>2026-12-15</span>
+                      </div>
+                      <div class="pj-meta-row">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>15:00 - 16:40 WIB (2 SKS)</span>
+                      </div>
+                    </div>
+                    <div class="pj-approval-box">
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Dosen: <strong class="pj-s36">Dr. Ahmad Fauzi</strong></span>
+                        <span class="pj-status-pill is-emerald pj-s37">Disetujui</span>
+                      </div>
+                      <div class="pj-approval-row">
+                        <span class="pj-s35"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Admin: <strong class="pj-s36">Gedung SFD</strong></span>
+                        <span class="pj-status-pill is-rose pj-s37">Ditolak</span>
+                      </div>
+                    </div>
+                    <div class="pj-rejection-box">
+                      <p class="pj-s40">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                        <span>Ditolak oleh: Admin Gedung SFD</span>
+                      </p>
+                      <p class="pj-s41"><strong>Alasan:</strong> Ruangan sedang dilakukan pemeliharaan proyektor dan AC.</p>
+                    </div>
+                  </div>
+                  <div class="pj-card-footer">
+                    <button type="button" class="pj-checkin-btn" data-action-toast="Membuka form Ajukan Ulang untuk R.805 (Simulasi).">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                      <span>Ajukan Ulang</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>
+

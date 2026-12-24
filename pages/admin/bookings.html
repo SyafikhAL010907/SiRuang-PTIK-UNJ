@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Monitoring dan riwayat pengajuan peminjaman ruangan lintas gedung di SiRuang UNJ." />
+  <title>Pengajuan Booking — Admin Dev | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="admindev" data-page="bookings">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="bookings" aria-label="Panel bookings">
+          <div class="ad-subview">
+            <header class="ad-topbar ad-s67">
+              <button type="button" data-dash-tab="home" data-nav-back class="ad-back-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                <span>Kembali ke Dashboard</span>
+              </button>
+              <div class="ad-s68">
+                <span class="ad-s69">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Mode: View-Only (Admin Dev)
+                </span>
+                <button type="button" class="ad-btn-sm ad-s27" data-action-toast="Daftar booking disegarkan.">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                  <span>Segarkan</span>
+                </button>
+              </div>
+            </header>
+            <div class="ad-content">
+              <div>
+                <div class="ad-header-eyebrow"><div class="ad-eyebrow-bar"></div><span class="ad-eyebrow-label">Monitoring Ruangan</span></div>
+                <h1 class="ad-title">Monitoring &amp; Riwayat Peminjaman Ruangan</h1>
+                <p class="ad-subtitle">Pantau seluruh riwayat, jadwal aktif, dan status peminjaman ruangan perkuliahan secara transparan dan real-time.</p>
+              </div>
+              <div class="ad-card">
+                <div class="ad-toolbar-wrap ad-s70">
+                  <div class="ad-filter-pills ad-s71">
+                    <button type="button" data-ad-bk-filter="ALL" class="ad-bk-pill is-active">Semua</button>
+                    <button type="button" data-ad-bk-filter="menunggu_approval" class="ad-bk-pill">Menunggu Approval</button>
+                    <button type="button" data-ad-bk-filter="menunggu_dosen" class="ad-bk-pill">Menunggu Dosen</button>
+                    <button type="button" data-ad-bk-filter="dijadwalkan" class="ad-bk-pill">Resmi Terjadwal</button>
+                    <button type="button" data-ad-bk-filter="disetujui_dosen" class="ad-bk-pill">Siap Check-in</button>
+                    <button type="button" data-ad-bk-filter="berlangsung" class="ad-bk-pill">Berlangsung</button>
+                    <button type="button" data-ad-bk-filter="ditolak" class="ad-bk-pill">Ditolak</button>
+                    <button type="button" data-ad-bk-filter="selesai" class="ad-bk-pill">Selesai</button>
+                  </div>
+                  <span class="ad-s72" id="ad-bk-count">3 pengajuan ditemukan</span>
+                  <div class="ad-toolbar-controls ad-s73">
+                    <div class="ad-s74">
+                      <svg class="ad-s75" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <input type="text" id="ad-bk-search" class="ad-search ad-s76" placeholder="Cari pemohon, matkul, ruangan..." />
+                    </div>
+                    <button type="button" class="ad-btn-excel" data-action-toast="Laporan Riwayat_Peminjaman_Admin.xlsx diekspor (Simulasi).">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+                      <span>Ekspor Excel</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="ad-table-wrap">
+                  <table class="ad-table ad-s77">
+                    <thead>
+                      <tr>
+                        <th>Ruangan &amp; Waktu</th>
+                        <th>Mata Kuliah &amp; Kelas</th>
+                        <th>Pemohon (PJ Kelas)</th>
+                        <th>Status Per Pihak (Dosen &amp; Admin)</th>
+                        <th>Status Akhir</th>
+                        <th class="ad-s32">Monitoring</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ad-bookings-body">
+                      <tr class="ad-bk-row" data-status="menunggu_approval">
+                        <td>
+                          <div class="ad-s78">
+                            <div class="ad-s79">303</div>
+                            <div>
+                              <div class="ad-s58">R.303 · Ruang Rapat 303</div>
+                              <div class="ad-s80">Gedung SFD · Lt. 3</div>
+                              <div class="ad-s81">Rab, 23 Des 2026 · 11:20–13:00</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Pemrograman Web</div>
+                          <div class="ad-s82">
+                            <span class="ad-s83">PTIK A</span>
+                            <span class="ad-s84">2 SKS</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Revani Khoirunnisa Azzahra</div>
+                          <div class="ad-s80">NIM: 1512625039</div>
+                          <div class="ad-s85">Dosen: Dosen 1</div>
+                        </td>
+                        <td>
+                          <div class="ad-s86">
+                            <span class="ad-s87">● Dosen: Menunggu</span>
+                            <span class="ad-s88">● Admin Gedung: Pending</span>
+                          </div>
+                        </td>
+                        <td><span class="ad-s89">Menunggu Approval</span></td>
+                        <td class="ad-s32">
+                          <button class="ad-s90" type="button" data-action-toast="Detail booking R.303 dibuka (View-Only)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        </td>
+                      </tr>
+                      <tr class="ad-bk-row" data-status="dijadwalkan">
+                        <td>
+                          <div class="ad-s78">
+                            <div class="ad-s79">301</div>
+                            <div>
+                              <div class="ad-s58">R.301 · Lab Elektro</div>
+                              <div class="ad-s80">Gedung SFD · Lt. 3</div>
+                              <div class="ad-s81">Sen, 21 Des 2026 · 08:00–09:40</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Algoritma &amp; Pemrograman</div>
+                          <div class="ad-s82">
+                            <span class="ad-s83">PTIK A</span>
+                            <span class="ad-s84">2 SKS</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Revani Khoirunnisa Azzahra</div>
+                          <div class="ad-s80">NIM: 1512625039</div>
+                          <div class="ad-s85">Dosen: Dosen 1</div>
+                        </td>
+                        <td>
+                          <div class="ad-s86">
+                            <span class="ad-s91">✓ Dosen: Disetujui</span>
+                            <span class="ad-s91">✓ Admin Gedung: Disetujui</span>
+                          </div>
+                        </td>
+                        <td><span class="ad-s92">Resmi Terjadwal</span></td>
+                        <td class="ad-s32">
+                          <button class="ad-s90" type="button" data-action-toast="Detail booking R.301 dibuka (View-Only)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        </td>
+                      </tr>
+                      <tr class="ad-bk-row" data-status="ditolak">
+                        <td>
+                          <div class="ad-s78">
+                            <div class="ad-s79">202</div>
+                            <div>
+                              <div class="ad-s58">LE-202 · Lab Jaringan</div>
+                              <div class="ad-s80">Gedung LE · Lt. 2</div>
+                              <div class="ad-s81">Sel, 22 Des 2026 · 13:00–14:40</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Jaringan Komputer</div>
+                          <div class="ad-s82">
+                            <span class="ad-s83">PTIK B</span>
+                            <span class="ad-s84">2 SKS</span>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="ad-s58">Raka Pratama</div>
+                          <div class="ad-s80">NIM: 1512625041</div>
+                          <div class="ad-s85">Dosen: Dr. Hendra Wijaya</div>
+                        </td>
+                        <td>
+                          <div class="ad-s86">
+                            <span class="ad-s91">✓ Dosen: Disetujui</span>
+                            <span class="ad-s93">✕ Admin Gedung: Ditolak</span>
+                          </div>
+                        </td>
+                        <td><span class="ad-s94">Ditolak Admin</span></td>
+                        <td class="ad-s32">
+                          <button class="ad-s90" type="button" data-action-toast="Alasan tolak: Ruangan sedang maintenance."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>

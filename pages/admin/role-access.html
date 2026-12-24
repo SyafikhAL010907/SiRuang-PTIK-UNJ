@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Konfigurasi hak akses CRUD per role pengguna pada sistem SiRuang UNJ." />
+  <title>Konfigurasi Role Akses — Admin Dev | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="admindev" data-page="role-access">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="role-access" aria-label="Panel role-access">
+          <div class="ad-subview">
+            <header class="ad-topbar">
+              <button type="button" data-dash-tab="home" data-nav-back class="ad-back-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                <span>Kembali ke Dashboard</span>
+              </button>
+            </header>
+            <div class="ad-content">
+              <div>
+                <div class="ad-header-eyebrow"><div class="ad-eyebrow-bar"></div><span class="ad-eyebrow-label">Role Akses</span></div>
+                <h1 class="ad-title">Konfigurasi Role Akses</h1>
+                <p class="ad-subtitle">Atur dan kelola hak akses setiap role pengguna dalam sistem.</p>
+              </div>
+              <div class="ad-card ad-s47">
+                <div class="ad-table-wrap">
+                  <table class="ad-table ad-role-table ad-s48">
+                    <thead class="ad-s49">
+                      <tr>
+                        <th class="ad-s50">No</th>
+                        <th class="ad-s51">Role</th>
+                        <th class="ad-s52">C</th>
+                        <th class="ad-s52">R</th>
+                        <th class="ad-s52">U</th>
+                        <th class="ad-s52">D</th>
+                        <th class="ad-s53">Status</th>
+                        <th class="ad-s54">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="ad-s55">1</td>
+                        <td class="ad-s56">
+                          <div class="ad-s33">
+                            <span class="ad-s57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <span class="ad-s58">Superadmin</span>
+                          </div>
+                        </td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s56"><div class="ad-s60"><span class="ad-s61"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></td>
+                        <td class="ad-s56"><div class="ad-s62"><button class="ad-s63" type="button" aria-label="Atur Superadmin" data-action-toast="Pengaturan role Superadmin (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></td>
+                      </tr>
+                      <tr>
+                        <td class="ad-s55">2</td>
+                        <td class="ad-s56">
+                          <div class="ad-s33">
+                            <span class="ad-s57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <span class="ad-s58">Dosen</span>
+                          </div>
+                        </td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s56"><div class="ad-s60"><span class="ad-s61"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></td>
+                        <td class="ad-s56"><div class="ad-s62"><button class="ad-s63" type="button" aria-label="Atur Dosen" data-action-toast="Pengaturan role Dosen (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ad-s64" type="button" aria-label="Hapus Dosen" data-action-toast="Role Dosen diperbarui (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td>
+                      </tr>
+                      <tr>
+                        <td class="ad-s55">3</td>
+                        <td class="ad-s56">
+                          <div class="ad-s33">
+                            <span class="ad-s57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <span class="ad-s58">Penanggung Jawab (PJ)</span>
+                          </div>
+                        </td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s56"><div class="ad-s60"><span class="ad-s61"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></td>
+                        <td class="ad-s56"><div class="ad-s62"><button class="ad-s63" type="button" aria-label="Atur PJ" data-action-toast="Pengaturan role PJ (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ad-s64" type="button" aria-label="Hapus PJ" data-action-toast="Role PJ diperbarui (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td>
+                      </tr>
+                      <tr>
+                        <td class="ad-s55">4</td>
+                        <td class="ad-s56">
+                          <div class="ad-s33">
+                            <span class="ad-s57"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <span class="ad-s58">Mahasiswa</span>
+                          </div>
+                        </td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green is-on" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s59"><button type="button" class="ad-switch is-green" data-ad-switch><span class="ad-switch-knob"></span></button></td>
+                        <td class="ad-s56"><div class="ad-s60"><span class="ad-s61"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></td>
+                        <td class="ad-s56"><div class="ad-s62"><button class="ad-s63" type="button" aria-label="Atur Mahasiswa" data-action-toast="Pengaturan role Mahasiswa (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="ad-s64" type="button" aria-label="Hapus Mahasiswa" data-action-toast="Role Mahasiswa diperbarui (Simulasi)."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>

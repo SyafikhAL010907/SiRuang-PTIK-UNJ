@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denah Gedung SFD — SiRuang</title>
+  <link rel="icon" href="../../../assets/LogoSiRuangPolos.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../../css/reset.css" />
+  <link rel="stylesheet" href="../../../css/variables.css" />
+  <link rel="stylesheet" href="../../../css/components.css" />
+  <link rel="stylesheet" href="../../../css/denah.css" />
+</head>
+<body class="sfd-select-page">
+
+  <header class="sfd-select-header">
+    <button type="button" id="sfd-back-btn" class="sfd-back-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+      </svg>
+      Kembali
+    </button>
+
+    <img src="../../../assets/LogoSiRuangDatar.png" alt="SiRuang" class="sfd-header-logo" />
+  </header>
+
+  <div class="sfd-heading-wrap">
+    <h1 class="sfd-title">
+      <span class="sfd-title-light">Pilih Lantai </span><span class="sfd-title-bold">dan Temukan</span>
+      <br />
+      <span class="sfd-title-bold">Ruang Kelas yang tersedia di Gedung SFD</span>
+    </h1>
+    <p class="sfd-subtitle">
+      Temukan ruang kelas yang tersedia di setiap lantai Gedung SFD dan pantau status ketersediaannya untuk kebutuhan akademik Anda.
+    </p>
+  </div>
+
+  <main class="sfd-cards-row">
+    <a href="./lantai3.html" class="sfd-floor-card">
+      <div class="sfd-floor-notch">
+        <img src="../../../assets/PilihLantaiSFD/Lantai1.png" alt="Lantai 3" class="sfd-floor-img" loading="lazy" />
+        <div class="sfd-floor-grad"></div>
+        <div class="sfd-floor-text">
+          <h2 class="sfd-floor-title">Lantai 3</h2>
+          <p class="sfd-floor-desc">Lihat denah visual dan cek status ketersediaannya</p>
+        </div>
+      </div>
+      <span class="sfd-floor-btn" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </span>
+    </a>
+
+    <a href="./lantai8.html" class="sfd-floor-card">
+      <div class="sfd-floor-notch">
+        <img src="../../../assets/PilihLantaiSFD/Lantai2.png" alt="Lantai 8" class="sfd-floor-img" loading="lazy" />
+        <div class="sfd-floor-grad"></div>
+        <div class="sfd-floor-text">
+          <h2 class="sfd-floor-title">Lantai 8</h2>
+          <p class="sfd-floor-desc">Lihat denah visual dan cek status ketersediaannya</p>
+        </div>
+      </div>
+      <span class="sfd-floor-btn" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </span>
+    </a>
+  </main>
+
+  <script>    (function () {
+      var backBtn = document.getElementById('sfd-back-btn');
+      if (!backBtn) return;
+      backBtn.addEventListener('click', function () {
+        var target = '';
+        try {
+          var raw = localStorage.getItem('siruang_demo_user');
+          if (raw) {
+            var u = JSON.parse(raw);
+            var role = (u.role || '').toLowerCase();
+            if (role.indexOf('pj kelas') !== -1) target = '../../pj/index.html';
+            else if (role.indexOf('dosen') !== -1) target = '../../dosen/index.html';
+            else if (role.indexOf('admin sfd') !== -1 || role.indexOf('gedung sfd') !== -1) target = '../../admin-gedung/admin-sfd.html';
+            else if (role.indexOf('admin ls') !== -1 || role.indexOf('gedung ls') !== -1) target = '../../admin-gedung/admin-ls.html';
+            else if (role.indexOf('admin le') !== -1 || role.indexOf('gedung le') !== -1) target = '../../admin-gedung/admin-le.html';
+            else if (role.indexOf('admin') !== -1) target = '../../admin/admin-dev.html';
+            else if (role.indexOf('user') !== -1 || role.indexOf('mahasiswa') !== -1) target = '../../user/index.html';
+          }
+          if (!target) {
+            var saved = sessionStorage.getItem('siruang_return_url') || document.referrer || '';
+            if (/\/pages\/(pj|admin|admin-gedung|dosen|user)\//.test(saved)) {
+              if (saved.indexOf('/pages/pj/') !== -1) target = '../../pj/index.html';
+              else if (saved.indexOf('/pages/admin/') !== -1) target = '../../admin/admin-dev.html';
+              else if (saved.indexOf('/pages/dosen/') !== -1) target = '../../dosen/index.html';
+              else if (saved.indexOf('/pages/user/') !== -1) target = '../../user/index.html';
+              else target = saved;
+            }
+          }
+          sessionStorage.removeItem('siruang_return_url');
+        } catch (e) {}
+        window.location.href = target || '../../pj/index.html';
+      });
+    })();
+  </script>
+</body>
+</html>

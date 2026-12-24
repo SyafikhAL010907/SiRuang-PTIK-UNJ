@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Presensi kehadiran dan check-in ruangan aktif Gedung SFD untuk PJ Kelas SiRuang UNJ." />
+  <title>Jadwal & Check-in — PJ Kelas | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/pj.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="pj" data-page="checkin">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="checkin" aria-label="Panel checkin">
+          <div class="pj-subview">
+            <header class="pj-subview-header">
+              <div class="pj-subview-header-inner">
+                <button type="button" data-dash-tab="home" data-nav-back class="pj-subview-back" title="Kembali ke Dashboard" aria-label="Kembali ke Dashboard">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                  <span>Kembali ke Dashboard</span>
+                </button>
+                <div class="pj-subview-title-row">
+                  <div class="pj-subview-title-group">
+                    <div class="pj-subview-eyebrow">
+                      <span class="pj-subview-badge">Presensi Kehadiran</span>
+                      <span class="pj-subview-gedung">Gedung SFD</span>
+                    </div>
+                    <h1 class="pj-subview-title">Jadwal &amp; Check-in Aktif</h1>
+                  </div>
+                  <div class="pj-subview-actions">
+                    <button type="button" class="pj-subview-icon-btn" data-action-toast="Data jadwal check-in diperbarui." title="Segarkan data" aria-label="Segarkan data">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div class="pj-subview-main">
+              <div class="pj-rules-banner">
+                <div class="pj-rules-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="pj-rules-body">
+                  <h4>Ketentuan Check-in Kehadiran PJ Kelas</h4>
+                  <p>Sebagai PJ Kelas, Anda dapat melakukan check-in kehadiran ruangan di Gedung SFD:</p>
+                  <ul>
+                    <li>Check-in dapat dilakukan <strong>sejak permohonan disetujui Dosen</strong> (termasuk H-1 / hari sebelumnya).</li>
+                    <li>Batas toleransi maksimal check-in adalah <strong>30 menit setelah jam mulai perkuliahan</strong>.</li>
+                    <li>Konfirmasi check-in Anda langsung mengaktifkan ruangan dan mengubah warna denah menjadi <strong>Merah (Sedang Digunakan)</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pj-cards-grid">
+                <div class="pj-card" data-pj-checkin-card="R.301">
+                  <div>
+                    <div class="pj-card-top">
+                      <div class="pj-room-ident">
+                        <div class="pj-room-badge">301</div>
+                        <div>
+                          <h4 class="pj-s13">R.301</h4>
+                          <p class="pj-s14">Gedung SFD · Lantai 3</p>
+                          <p class="pj-s15">📅 Kamis, 17 Desember 2026</p>
+                        </div>
+                      </div>
+                      <span class="pj-status-pill is-emerald" data-pj-checkin-badge>Disetujui Dosen ✓</span>
+                    </div>
+
+                    <div class="pj-matkul-box">
+                      <p class="pj-s9">Basis Data Lanjut</p>
+                      <p class="pj-s16">Kelas: <strong class="pj-s17">PTIK A</strong> · 3 SKS</p>
+                      <p class="pj-s18">Dosen: Dr. Hendra Wijaya, M.T.</p>
+                    </div>
+
+                    <div class="pj-meta-list pj-s19">
+                      <div class="pj-meta-row">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span class="pj-s20">10:00 - 11:40 WIB</span>
+                      </div>
+                      <div class="pj-meta-row pj-s16">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        <span data-pj-checkin-window>Presensi Dibuka (Siap Check-in · Ubah Denah Jadi Merah)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pj-card-footer" data-pj-checkin-footer>
+                    <button type="button" class="pj-checkin-btn" data-pj-checkin-btn="R.301">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Check-in Sekarang (R.301)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pj-card">
+                  <div>
+                    <div class="pj-card-top">
+                      <div class="pj-room-ident">
+                        <div class="pj-room-badge">802</div>
+                        <div>
+                          <h4 class="pj-s13">R.802</h4>
+                          <p class="pj-s14">Gedung SFD · Lantai 8</p>
+                          <p class="pj-s15">📅 Jumat, 18 Desember 2026</p>
+                        </div>
+                      </div>
+                      <span class="pj-status-pill is-emerald">Sedang Digunakan</span>
+                    </div>
+
+                    <div class="pj-matkul-box">
+                      <p class="pj-s9">Pemrograman Web Lanjut</p>
+                      <p class="pj-s16">Kelas: <strong class="pj-s17">PTIK A</strong> · 2 SKS</p>
+                      <p class="pj-s18">Dosen: Dr. Rina Kusuma, M.Kom.</p>
+                    </div>
+
+                    <div class="pj-meta-list pj-s19">
+                      <div class="pj-meta-row">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span class="pj-s20">08:00 - 09:40 WIB</span>
+                      </div>
+                      <div class="pj-meta-row pj-s16">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        <span>Sudah Check-in (07:55)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pj-card-footer">
+                    <div class="pj-checkin-done">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      <span>Presensi Sudah Dikonfirmasi (Ruangan Merah)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pj-card">
+                  <div>
+                    <div class="pj-card-top">
+                      <div class="pj-room-ident">
+                        <div class="pj-room-badge">303</div>
+                        <div>
+                          <h4 class="pj-s13">R.303</h4>
+                          <p class="pj-s14">Gedung SFD · Lantai 3</p>
+                          <p class="pj-s15">📅 Senin, 21 Desember 2026</p>
+                        </div>
+                      </div>
+                      <span class="pj-status-pill is-amber">Menunggu ACC Dosen</span>
+                    </div>
+
+                    <div class="pj-matkul-box">
+                      <p class="pj-s9">Jaringan Komputer</p>
+                      <p class="pj-s16">Kelas: <strong class="pj-s17">PTIK A</strong> · 2 SKS</p>
+                      <p class="pj-s18">Dosen: Ir. Budi Santoso, M.T.</p>
+                    </div>
+
+                    <div class="pj-meta-list pj-s19">
+                      <div class="pj-meta-row">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span class="pj-s20">13:00 - 14:40 WIB</span>
+                      </div>
+                      <div class="pj-meta-row pj-s16">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span>Menunggu Persetujuan (Dosen &amp; Admin Gedung)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pj-card-footer">
+                    <button type="button" class="pj-checkin-btn pj-s21" disabled>
+                      <span>Menunggu Persetujuan Dosen</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>
+

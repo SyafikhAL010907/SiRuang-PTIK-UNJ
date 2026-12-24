@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Mahasiswa — SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell" data-mobile-role="user">
+
+  <div id="dash-sidebar-wrap" class="dash-sidebar-wrap">
+  <aside id="dash-sidebar" class="dash-sidebar">
+    <div class="dash-sidebar-full">
+
+      <div class="sb-hero-wrap">
+        <div class="sb-hero-card">
+          <div class="sb-hero-glow-1"></div>
+          <div class="sb-hero-glow-2"></div>
+          <div class="sb-hero-top">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Logo SiRuang" class="sb-hero-logo" />
+            <h4 class="sb-hero-welcome">Selamat Datang,<br /><span>Mahasiswa!</span></h4>
+          </div>
+          <button type="button" data-chat-room="admin_unj" class="sb-unread-pill">
+            <span class="sb-unread-dot is-hot"></span>
+            <span>3 Balasan Baru</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sb-scroll">
+
+        <div>
+          <h4 class="sb-section-label">Panduan Cepat</h4>
+          <button type="button" data-open-template class="sb-quick-btn">
+            <span class="sb-quick-left">
+              <span class="sb-quick-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </span>
+              <span class="sb-quick-text">Template Pertanyaan</span>
+            </span>
+            <svg width="14" height="14" style="color:#cbd5e1;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+
+          <button type="button" data-open-admin-search class="sb-search-admin-btn">
+            <span class="sb-search-admin-left">
+              <span class="sb-search-admin-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+              </span>
+              <span class="sb-search-admin-text">Cari Admin Gedung...</span>
+            </span>
+            <svg width="13" height="13" style="color:#94a3b8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+
+        <div>
+          <h4 class="sb-section-label">Admin Gedung</h4>
+          <div class="sb-room-list">
+            <button type="button" data-chat-room="admin_sfd" class="sb-room-card">
+              <span class="sb-room-bar" aria-hidden="true"></span>
+              <div class="sb-room-avatar-wrap">
+                <img src="../../assets/PilihGedung/GedungSFD.png" alt="Admin Gedung SFD" class="sb-room-avatar" />
+                <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+              </div>
+              <div class="sb-room-meta">
+                <div class="sb-room-top-row">
+                  <div class="sb-room-name-wrap">
+                    <span class="sb-room-name">Admin Gedung SFD</span>
+                    <span class="sb-room-badge">SFD</span>
+                  </div>
+                  <span class="sb-room-time">08:40</span>
+                </div>
+                <div class="sb-room-bottom-row">
+                  <span class="sb-room-preview">Untuk lantai 3 dan lantai 8 siap digunakan.</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-chat-room="admin_ls" class="sb-room-card">
+              <span class="sb-room-bar" aria-hidden="true"></span>
+              <div class="sb-room-avatar-wrap">
+                <img src="../../assets/PilihGedung/GedungLSipil.png" alt="Admin Gedung LS" class="sb-room-avatar" />
+                <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+              </div>
+              <div class="sb-room-meta">
+                <div class="sb-room-top-row">
+                  <div class="sb-room-name-wrap">
+                    <span class="sb-room-name">Admin Gedung LS</span>
+                    <span class="sb-room-badge">LS</span>
+                  </div>
+                  <span class="sb-room-time">Kemarin</span>
+                </div>
+                <div class="sb-room-bottom-row">
+                  <span class="sb-room-preview">Silakan kirim surat/keperluan peminjaman.</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-chat-room="admin_le" class="sb-room-card">
+              <span class="sb-room-bar" aria-hidden="true"></span>
+              <div class="sb-room-avatar-wrap">
+                <img src="../../assets/PilihGedung/GedungLElektro.png" alt="Admin Gedung LE" class="sb-room-avatar" />
+                <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+              </div>
+              <div class="sb-room-meta">
+                <div class="sb-room-top-row">
+                  <div class="sb-room-name-wrap">
+                    <span class="sb-room-name">Admin Gedung LE</span>
+                    <span class="sb-room-badge">LE</span>
+                  </div>
+                  <span class="sb-room-time">10:05</span>
+                </div>
+                <div class="sb-room-bottom-row">
+                  <span class="sb-room-preview is-unread">LE-202 sudah dikonfirmasi tersedia.</span>
+                  <span class="sb-room-unread-badge sb-room-unread-badge--emerald">2</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sb-section-label">Pesan Bantuan</h4>
+          <div class="sb-room-list">
+            <button type="button" data-chat-room="admin_unj" class="sb-room-card">
+              <span class="sb-room-bar" aria-hidden="true"></span>
+              <div class="sb-room-avatar-wrap">
+                <img src="../../assets/LogoSiRuangPolos.png" alt="Admin UNJ" class="sb-room-avatar" />
+                <span class="sb-room-status-dot sb-room-status-dot--blue"></span>
+              </div>
+              <div class="sb-room-meta">
+                <div class="sb-room-top-row">
+                  <div class="sb-room-name-wrap">
+                    <span class="sb-room-name">Admin UNJ</span>
+                    <span class="sb-room-badge">Official</span>
+                  </div>
+                  <span class="sb-room-time">09:15</span>
+                </div>
+                <div class="sb-room-bottom-row">
+                  <span class="sb-room-preview is-unread">Ruang 301 tersedia pada pukul 10:00–11:40...</span>
+                  <span class="sb-room-unread-badge sb-room-unread-badge--blue">1</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-bottom-stack">
+        <button id="sb-push-btn" type="button" class="sb-push-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Aktifkan Notifikasi
+        </button>
+        <a href="../login.html" class="sb-logout-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar Akun
+        </a>
+      </div>
+    </div>
+
+    <div class="dash-sidebar-mini" style="padding-top:30px;gap:10px;">
+      <img src="../../assets/LogoSiRuangPolos.png" alt="Logo SiRuang" style="width:40px;height:40px;object-fit:contain;flex-shrink:0;" />
+      <div style="width:32px;height:1px;background:#e2e8f0;margin:6px 0;flex-shrink:0;"></div>
+
+      <div style="flex:1;width:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:8px;scrollbar-width:none;">
+
+        <button type="button" data-open-template class="sb-rail-square-btn" data-rail-tip="Template Pertanyaan" data-rail-sub="Pilih template pertanyaan cepat" aria-label="Buka Template Pertanyaan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+
+        <button type="button" data-chat-room="admin_unj" class="sb-rail-avatar-btn" data-rail-tip="Admin UNJ (Official)" data-rail-sub="Ruang 301 tersedia pada pukul 10:00–11:40..." data-rail-badge="1 pesan baru" aria-label="Buka Chat Admin">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/LogoSiRuangPolos.png" alt="Admin UNJ" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--blue"></span>
+            <span class="sb-rail-unread sb-rail-unread--blue">1</span>
+          </div>
+        </button>
+
+        <button type="button" data-open-admin-search class="sb-rail-square-btn" data-rail-tip="Cari Admin Gedung" data-rail-sub="Chat admin gedung SFD, LE, LS" aria-label="Cari Admin Gedung">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+        </button>
+
+        <button type="button" data-chat-room="admin_sfd" class="sb-rail-avatar-btn" data-rail-tip="Admin Gedung SFD" data-rail-sub="Untuk lantai 3 dan lantai 8 siap digunakan." aria-label="Admin Gedung SFD">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/PilihGedung/GedungSFD.png" alt="Admin Gedung SFD" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+          </div>
+        </button>
+
+        <button type="button" data-chat-room="admin_ls" class="sb-rail-avatar-btn" data-rail-tip="Admin Gedung LS" data-rail-sub="Silakan kirim surat/keperluan peminjaman." aria-label="Admin Gedung LS">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/PilihGedung/GedungLSipil.png" alt="Admin Gedung LS" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+          </div>
+        </button>
+
+        <button type="button" data-chat-room="admin_le" class="sb-rail-avatar-btn" data-rail-tip="Admin Gedung LE" data-rail-sub="LE-202 sudah dikonfirmasi tersedia." data-rail-badge="2 pesan baru" aria-label="Admin Gedung LE">
+          <span class="sb-rail-active-bar" aria-hidden="true"></span>
+          <div class="sb-rail-avatar-circle">
+            <img src="../../assets/PilihGedung/GedungLElektro.png" alt="Admin Gedung LE" class="sb-rail-avatar-img" />
+            <span class="sb-room-status-dot sb-room-status-dot--emerald"></span>
+            <span class="sb-rail-unread sb-rail-unread--emerald">2</span>
+          </div>
+        </button>
+      </div>
+
+      <div style="width:100%;padding:8px 8px 0;border-top:1px solid #f1f5f9;display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button type="button" class="sb-rail-square-btn" data-rail-push-trigger data-rail-tip="Notifikasi Web Push" data-rail-sub="Klik untuk mengaktifkan" aria-label="Notifikasi Web Push">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <a href="../login.html" class="sb-rail-square-btn sb-rail-square-btn--danger" data-rail-tip="Keluar Akun" data-rail-sub="Akhiri sesi masuk" aria-label="Keluar Akun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="sb-rail-tooltip" class="sb-rail-tooltip" hidden></div>
+
+  <button type="button" data-toggle-sidebar class="sb-edge-toggle" aria-label="Tutup sidebar" aria-expanded="true" title="Tutup sidebar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  </div>
+
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <div class="dash-lane dash-topbar-inner">
+        <div class="dash-search-wrap">
+          <svg class="dash-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="dash-room-search" type="text" placeholder="Cari nama atau kode ruangan..." class="dash-search-input" />
+        </div>
+
+        <button type="button" data-user-view="profile" class="dash-profile-btn" title="Buka Profil">
+          <img src="../../assets/LogoSiRuangPolos.png" alt="Mahasiswa" class="dash-profile-avatar" />
+          <div>
+            <span class="dash-profile-name">Mahasiswa</span>
+            <span class="dash-profile-email">Mahasiswa@gmail.com</span>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-scroll">
+      <div class="dash-lane">
+
+        <section id="user-panel-home">
+          <div class="dash-header-block">
+            <div class="dash-eyebrow-row">
+              <div class="dash-eyebrow-bar"></div>
+              <span class="dash-eyebrow-text">Mahasiswa Dashboard</span>
+            </div>
+            <h2 class="dash-welcome-title">Selamat Datang, Mahasiswa!</h2>
+            <p class="dash-welcome-sub">Pantau ketersediaan ruang kelas di seluruh gedung kampus dan hubungi Admin UNJ atau Admin Gedung kapan saja.</p>
+          </div>
+
+          <div class="dash-shortcuts-grid">
+            <a href="../denah/sfd/index.html" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <div class="dash-shortcut-meta">
+                <span class="dash-shortcut-title">Cek Denah SFD</span>
+                <span class="dash-shortcut-sub">Lihat status ruang real-time</span>
+              </div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <button type="button" data-user-view="chat" class="dash-shortcut-card">
+              <div class="dash-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="dash-shortcut-meta">
+                <span class="dash-shortcut-title">Buka Chat</span>
+                <span class="dash-shortcut-sub">Admin UNJ &amp; Admin Gedung</span>
+              </div>
+              <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+            <div class="dash-shortcut-card">
+              <div class="dash-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="dash-shortcut-meta">
+                <span class="dash-shortcut-title">Ruangan Tersedia</span>
+                <span class="dash-shortcut-sub">Siap digunakan</span>
+              </div>
+              <div><span class="dash-stat-num">13</span><span class="dash-stat-unit">ruangan</span></div>
+            </div>
+
+            <div class="dash-shortcut-card">
+              <div class="dash-shortcut-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="dash-shortcut-meta">
+                <span class="dash-shortcut-title">Sedang Digunakan</span>
+                <span class="dash-shortcut-sub">Kuliah berlangsung</span>
+              </div>
+              <div><span class="dash-stat-num">2</span><span class="dash-stat-unit">ruangan</span></div>
+            </div>
+          </div>
+
+          <div class="denah-grid-section">
+            <div class="denah-grid-head">
+              <div class="denah-grid-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                <h3>Denah Gedung</h3>
+              </div>
+              <span class="denah-grid-count">3 Gedung</span>
+            </div>
+            <div class="denah-photo-grid">
+              <a href="../denah/sfd/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungSFD.png" alt="Gedung SFD Tower A" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung SFD Tower A</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+              <a href="../denah/ls/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungLSipil.png" alt="Gedung L Sipil" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung L Sipil</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+              <a href="../denah/le/index.html" class="denah-photo-card">
+                <img src="../../assets/PilihGedung/GedungLElektro.png" alt="Gedung L Elektro" class="denah-photo-img" />
+                <div class="denah-photo-grad"></div>
+                <div class="denah-photo-body">
+                  <h3 class="denah-photo-title">Gedung L Elektro</h3>
+                  <p class="denah-photo-desc">Lihat denah gedung, temukan ruang kelas, dan temukan ruangan yang tersedia sesuai kebutuhanmu.</p>
+                  <div class="denah-photo-cta">Lihat Denah</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="user-panel-chat" hidden>
+          <div class="user-chat-shell">
+            <header class="user-chat-header">
+              <div class="user-chat-header-left">
+                <button type="button" data-mn-jump="chatlist" class="chat-mobile-back-btn" title="Kembali ke Daftar Chat">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+                <img id="uch-avatar" src="../../assets/LogoSiRuangPolos.png" alt="Partner" class="sb-room-avatar" />
+                <div class="user-chat-header-name-row">
+                  <h2 id="uch-name" class="user-chat-header-name">Admin UNJ</h2>
+                  <span id="uch-badge" class="user-chat-header-badge">OFFICIAL</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button id="uch-search-btn" type="button" class="user-chat-icon-btn" aria-label="Cari pesan">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button id="uch-close-btn" type="button" class="user-chat-icon-btn user-chat-icon-btn--close" aria-label="Tutup chat">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </header>
+
+            <div id="ucm-messages" class="user-chat-messages">
+              <div id="ucm-date-pill" class="user-chat-date-pill">Layanan Bantuan Resmi UNJ</div>
+            </div>
+
+            <div class="user-chat-input-wrap">
+              <div class="chat-composer-wrap" style="margin:0;">
+                <div class="chat-tpl-row">
+                  <button type="button" data-open-template class="chat-tpl-btn" title="Template Pertanyaan">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>TEMPLATE</span>
+                  </button>
+                  <div class="chat-tpl-dashed" data-open-template role="button" tabindex="0">
+                    <p>SILAKAN PILIH TEMPLATE PERTANYAAN</p>
+                  </div>
+                </div>
+                <form id="uci-form" class="user-chat-input-card">
+                  <button type="button" class="user-chat-icon-btn" onclick="window.SiRuangUI.showToast('Lampiran file (tampilan statis).')" aria-label="Lampirkan file">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <input id="uci-input" type="text" placeholder="Type your message or select template..." class="user-chat-field" />
+                  <button type="submit" class="user-chat-send-btn" aria-label="Kirim pesan">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="user-panel-profile" hidden>
+        <div class="prof-wrap">
+          <div class="prof-header">
+            <button type="button" data-user-view="home" data-nav-back class="prof-back-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Kembali ke Dashboard
+            </button>
+            <div>
+              <h1 class="prof-title">Setting Profile</h1>
+              <p class="prof-subtitle">Kelola informasi akun, peran, dan data profil Anda sebagai mahasiswa.</p>
+            </div>
+          </div>
+
+          <div class="prof-grid">
+            <form data-profile-form class="prof-card">
+              <div class="prof-card-head">
+                <h2 class="prof-card-title">Informasi Profil</h2>
+                <p class="prof-card-desc">Pastikan data diri Anda selalu terbaru.</p>
+              </div>
+
+              <div class="prof-avatar-section">
+                <div class="prof-avatar-row">
+                  <div class="prof-avatar-box">
+                    <div class="prof-avatar-circle">
+                      <img data-prof-avatar-img data-default-src="../../assets/LogoSiRuangPolos.png" src="../../assets/LogoSiRuangPolos.png" alt="Foto profil" class="prof-avatar-img" />
+                    </div>
+                    <span class="prof-avatar-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+                  </div>
+                  <div class="prof-avatar-actions">
+                    <label class="prof-upload-btn">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      <span>Ubah Foto</span>
+                      <input type="file" data-prof-file accept="image/png,image/jpeg" style="display:none;" />
+                    </label>
+                    <button type="button" data-prof-del-avatar class="prof-delete-btn" hidden>Hapus</button>
+                  </div>
+                </div>
+                <p class="prof-avatar-hint">Format: PNG, JPG, JPEG (Maksimal 1 MB, 1 titik ekstensi).</p>
+              </div>
+
+              <div class="prof-fields">
+                <div class="prof-field">
+                  <label class="prof-label">Nama Lengkap</label>
+                  <input type="text" required value="Mahasiswa UNJ" class="prof-input" />
+                </div>
+
+                <div class="prof-field">
+                  <label class="prof-label">Email Mahasiswa</label>
+                  <input type="email" value="Mahasiswa@gmail.com" class="prof-input" />
+                </div>
+
+                <div class="prof-field">
+                  <label class="prof-label">Nomor Induk Mahasiswa (NIM)</label>
+                  <div class="prof-input-wrap">
+                    <input type="text" value="1512625004" readonly class="prof-input prof-input--readonly" />
+                    <span class="prof-lock-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  </div>
+                  <p class="prof-hint">Diambil dari data akun dan dipakai untuk login, jadi tidak bisa diubah di sini.</p>
+                </div>
+
+                <div class="prof-field"><label class="prof-label">Fakultas / Program Studi</label><input type="text" value="Fakultas Teknik" class="prof-input" /></div>
+
+                <div class="prof-field">
+                  <label class="prof-label">
+                    <span>Nomor HP</span>
+                    <span class="prof-label-sub">Terhubung ke WhatsApp</span>
+                  </label>
+                  <input type="tel" data-prof-phone value="081234567890" placeholder="0812 3456 7890" class="prof-input" />
+                  <p class="prof-hint">Boleh diawali 08, +62, atau 62.</p>
+
+                  <div class="prof-wa-box">
+                    <div class="prof-wa-top">
+                      <span class="prof-wa-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Link WhatsApp</span>
+                      <span data-prof-wa-badge class="prof-wa-badge">Aktif</span>
+                    </div>
+                    <a data-prof-wa-link href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="prof-wa-link">
+                      <span>https://wa.me/6281234567890</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                    <span data-prof-wa-empty class="prof-hint" hidden>Masukkan nomor HP untuk membuat link WhatsApp otomatis</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="prof-save-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Simpan Perubahan</span>
+              </button>
+            </form>
+
+            <div class="prof-right-stack">
+              <div class="prof-card prof-role-card">
+                <div class="prof-role-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+                <div class="prof-role-body">
+                  <div class="prof-role-head">
+                    <h2 class="prof-card-title">Peran Anda</h2>
+                    <span class="prof-role-pill">Mahasiswa</span>
+                  </div>
+                  <p class="prof-role-desc">Sebagai mahasiswa, Anda dapat mengecek ketersediaan kelas, melihat denah gedung kampus, melakukan booking ruangan, serta berkonsultasi langsung dengan Admin melalui live chat bantuan.</p>
+                  <p class="prof-role-note">Login dengan NIM <strong>1512625004</strong></p>
+                </div>
+              </div>
+
+              <div class="prof-card">
+                <div class="prof-card-head" style="border:0;padding-bottom:0;margin-bottom:8px;">
+                  <h2 class="prof-card-title">Akses &amp; Fitur</h2>
+                  <p class="prof-card-desc">Fitur yang dapat Anda gunakan sebagai mahasiswa.</p>
+                </div>
+                <ul class="prof-access-list">
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Denah Gedung Kampus</span>
+                    <span class="prof-access-desc">Lihat denah lantai Gedung SFD, LSipil, dan LElektro.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Live Chat Bantuan</span>
+                    <span class="prof-access-desc">Tanyakan seputar perkuliahan dan ruangan ke Admin.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Reservasi Ruangan</span>
+                    <span class="prof-access-desc">Ajukan peminjaman ruangan perkuliahan secara online.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                <li class="prof-access-item">
+                  <span class="prof-access-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <span class="prof-access-meta">
+                    <span class="prof-access-title">Profil Mahasiswa</span>
+                    <span class="prof-access-desc">Perbarui identitas dan nomor kontak WhatsApp aktif Anda.</span>
+                  </span>
+                  <svg width="16" height="16" style="color:#cbd5e1;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="user-template-modal" class="user-modal-backdrop" hidden>
+    <div class="user-modal-box">
+      <div class="user-modal-head">
+        <h3 class="user-modal-title">Template Pertanyaan</h3>
+        <button id="tpl-close-btn" type="button" class="user-chat-icon-btn" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="tpl-list" class="user-modal-list"></div>
+    </div>
+  </div>
+
+  <div id="user-admin-modal" class="user-modal-backdrop" hidden>
+    <div class="user-modal-box">
+      <div class="user-modal-head">
+        <h3 class="user-modal-title">Pilih Admin Gedung</h3>
+        <button id="adm-close-btn" type="button" class="user-chat-icon-btn" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="user-modal-list">
+        <button type="button" class="user-modal-item" data-pick-room="admin_sfd">Admin Gedung SFD — Tower A (Lt. 3 &amp; 8)</button>
+        <button type="button" class="user-modal-item" data-pick-room="admin_ls">Admin Gedung LS — Rumpun Sipil (Lt. 1–4)</button>
+        <button type="button" class="user-modal-item" data-pick-room="admin_le">Admin Gedung LE — Rumpun Elektro (Lt. 1–4)</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="dash-mobile-nav">
+    <button type="button" data-user-view="home" class="dash-mobile-btn is-active">Home</button>
+    <button type="button" data-user-view="chat" class="dash-mobile-btn">Chat</button>
+    <button type="button" data-user-view="profile" class="dash-mobile-btn">Profil</button>
+  </nav>
+
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/user.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>
+

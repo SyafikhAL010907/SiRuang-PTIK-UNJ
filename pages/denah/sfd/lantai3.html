@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gedung SFD Lantai 3 — SiRuang</title>
+  <link rel="icon" href="../../../assets/LogoSiRuangPolos.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../../css/reset.css" />
+  <link rel="stylesheet" href="../../../css/variables.css" />
+  <link rel="stylesheet" href="../../../css/components.css" />
+  <link rel="stylesheet" href="../../../css/profile.css" />
+  <link rel="stylesheet" href="../../../css/sfd-floor.css" />
+</head>
+<body class="sfd3-page">
+  <div class="sfd3-bg-img" aria-hidden="true"></div>
+  <div class="sfd3-bg-scrim" aria-hidden="true"></div>
+
+  <header class="sfd3-header">
+    <span class="sfd3-header-left">Gedung SFD</span>
+    <span class="sfd3-header-center">
+      <img src="../../../assets/LogoSiRuangDatar1.png" alt="SiRuang" class="sfd3-header-logo" draggable="false" />
+    </span>
+    <span class="sfd3-header-right">Lantai 3</span>
+  </header>
+
+  <main class="sfd3-main">
+    <div class="sfd3-grid">
+
+      <div>
+        <h1 class="sfd3-title">Lantai 3</h1>
+        <p class="sfd3-desc">
+          Gedung SFD lantai 3 berisi laboratorium elektro, PLC, robotik, dan telekomunikasi, plus ruang meeting. Cek jadwal dan fasilitasnya dulu, lihat lokasinya di denah, baru booking.
+        </p>
+        <a href="./index.html" class="sfd3-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Kembali ke Pilih Lantai
+        </a>
+      </div>
+
+      <div>
+        <div class="sfd3-filter-bar">
+          <div class="sfd3-filter-group">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Tanggal:</span>
+            <input id="sfd3-date-input" type="date" class="sfd3-filter-input" />
+          </div>
+          <div class="sfd3-filter-group">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#588CBC" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Filter Jam:</span>
+            <select id="sfd3-jam-select" class="sfd3-filter-input">
+              <option value="all">Semua Jam (Sepanjang Hari)</option>
+              <option value="08:00-10:00">08:00 - 10:00 (Sesi Pagi 1)</option>
+              <option value="10:00-12:00">10:00 - 12:00 (Sesi Pagi 2)</option>
+              <option value="13:00-15:00">13:00 - 15:00 (Sesi Siang 1)</option>
+              <option value="15:00-17:00">15:00 - 17:00 (Sesi Siang 2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sfd3-map-wrap" class="sfd3-map-wrap">
+          <div id="sfd3-svg-holder"></div>
+          <div id="sfd3-hover-tip" class="sfd3-hover-tip" hidden></div>
+          <div id="sfd3-room-card-slot"></div>
+        </div>
+
+        <div class="sfd3-legend">
+          <span class="sfd3-legend-item"><i class="sfd3-legend-dot" style="background:#FFFFFF;"></i>Kelas Kosong</span>
+          <span class="sfd3-legend-item"><i class="sfd3-legend-dot" style="background:#3B82F6;"></i>Jadwal Resmi (SIAKAD)</span>
+          <span class="sfd3-legend-item"><i class="sfd3-legend-dot" style="background:#FFEB3B;"></i>Dalam Pengajuan</span>
+          <span class="sfd3-legend-item"><i class="sfd3-legend-dot" style="background:#E53935;"></i>Terjadwal / Dipakai</span>
+          <span class="sfd3-legend-item"><i class="sfd3-legend-dot" style="background:#757575;"></i>Fasilitas Umum</span>
+        </div>
+      </div>
+
+      <div class="sfd3-timeline">
+        <div class="sfd3-timeline-line" aria-hidden="true"></div>
+        <ul class="sfd3-timeline-list">
+          <li class="sfd3-timeline-item">
+            <span class="sfd3-timeline-node"><i></i></span>
+            <p id="sfd3-fact-count" class="sfd3-fact-val">1 ruangan</p>
+            <p class="sfd3-fact-desc">Lab, studio, dan ruang praktik yang bisa dibooking di lantai ini.</p>
+          </li>
+          <li class="sfd3-timeline-item">
+            <span class="sfd3-timeline-node"><i></i></span>
+            <p class="sfd3-fact-val">08.00–17.00</p>
+            <p class="sfd3-fact-desc">Jam operasional Senin sampai Jumat. Sabtu dan Minggu tutup.</p>
+          </li>
+          <li class="sfd3-timeline-item">
+            <span class="sfd3-timeline-node"><i></i></span>
+            <p class="sfd3-fact-val">Lobby Lift</p>
+            <p class="sfd3-fact-desc">Titik "You are here" ada di lobby lift, tengah denah.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <div id="rf-overlay" class="rf-overlay" role="dialog" aria-modal="true" hidden>
+    <header class="rf-header">
+      <div>
+        <p id="rf-eyebrow" class="rf-eyebrow">R.303 · Lantai 3 · Tower A</p>
+        <h2 id="rf-title" class="rf-title">Ruang Rapat 303</h2>
+      </div>
+      <button id="rf-close-btn" type="button" class="rf-close" aria-label="Tutup">✕</button>
+    </header>
+
+    <nav class="rf-stepper" aria-label="Langkah">
+      <div class="rf-stepper-list">
+        <button type="button" data-rf-step="0" class="rf-step-btn is-done"><span class="rf-step-circle">✓</span><span class="rf-step-label">Denah</span></button>
+        <span data-rf-line class="rf-step-line is-done"></span>
+        <button type="button" data-rf-step="1" class="rf-step-btn is-active"><span class="rf-step-circle">2</span><span class="rf-step-label">Jadwal</span></button>
+        <span data-rf-line class="rf-step-line"></span>
+        <button type="button" data-rf-step="2" class="rf-step-btn"><span class="rf-step-circle">3</span><span class="rf-step-label">Fasilitas</span></button>
+        <span data-rf-line class="rf-step-line"></span>
+        <button type="button" data-rf-step="3" class="rf-step-btn"><span class="rf-step-circle">4</span><span class="rf-step-label">Lokasi</span></button>
+        <span data-rf-line class="rf-step-line"></span>
+        <button type="button" data-rf-step="4" class="rf-step-btn"><span class="rf-step-circle">5</span><span class="rf-step-label">Booking</span></button>
+      </div>
+    </nav>
+
+    <div class="rf-body">
+      <div id="rf-body-content" class="rf-container"></div>
+    </div>
+
+    <footer class="rf-footer">
+      <button id="rf-back-btn" type="button" class="rf-btn-outline">Kembali ke denah</button>
+      <button id="rf-next-btn" type="button" class="rf-btn-primary">Lanjut ke fasilitas</button>
+    </footer>
+  </div>
+
+  <script src="../../../js/core/ui.js"></script>
+  <script src="../../../js/data/sfd-l3-data.js"></script>
+  <script src="../../../js/pages/sfd-l3.js"></script>
+</body>
+</html>

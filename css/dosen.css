@@ -1,0 +1,335 @@
+.dosen-approval-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dos-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .dos-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1360px) {
+  .dos-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.dos-approval-card {
+  text-align: left;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid rgba(88, 140, 188, 0.3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dos-approval-card:hover {
+  border-color: #588CBC;
+  box-shadow: 0 6px 16px rgba(88, 140, 188, 0.14);
+}
+
+.dos-approval-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #183449;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dos-approval-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: #f43f5e;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.dos-stat-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dos-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dos-app-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background-color: #F8FAFB;
+  background-image: url('../assets/Batik.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+
+.dos-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 24px;
+}
+
+.dos-app-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dos-app-back {
+  padding: 8px;
+  margin-left: -6px;
+  border-radius: 12px;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.dos-app-back:hover {
+  color: #1e293b;
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.dos-app-main {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dos-app-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dos-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.dos-tab {
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.dos-tab:hover { background: #f1f5f9; }
+.dos-tab.is-active {
+  background: #183449;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dos-tab-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dos-tab-badge.is-rose { background: #f43f5e; color: #fff; }
+.dos-tab-badge.is-muted { background: #f1f5f9; color: #475569; }
+.dos-tab.is-active .dos-tab-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+.dos-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+.dos-search-input {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px 12px 10px 38px;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  outline: none;
+}
+.dos-search-input:focus {
+  border-color: #588CBC;
+  box-shadow: 0 0 0 4px rgba(88, 140, 188, 0.12);
+}
+
+.dos-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dos-booking-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.dos-date-tile {
+  width: 68px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #183449;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+.dos-date-tile.is-soft {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+}
+.dos-date-day { font-size: 11px; font-weight: 600; opacity: 0.75; line-height: 1; }
+.dos-date-num { font-size: 24px; font-weight: 900; line-height: 1; margin: 6px 0; }
+.dos-date-mon { font-size: 11px; font-weight: 600; opacity: 0.75; line-height: 1; }
+
+.dos-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dos-pill.is-sks { background: #f1f5f9; color: #183449; border: 1px solid #e2e8f0; }
+.dos-pill.is-rel { background: rgba(88, 140, 188, 0.12); color: #588CBC; }
+.dos-pill.is-cond { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.dos-pill.is-ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.dos-pill.is-no { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
+.dos-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.dos-btn-approve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+.dos-btn-approve:hover { background: #047857; }
+
+.dos-btn-reject {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dos-btn-reject:hover { background: #fff1f2; }
+
+.dos-reason-box {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  font-size: 11px;
+  color: #9f1239;
+}

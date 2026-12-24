@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiRuang — Sistem Pengajuan Ruang Dan Visualisasi Denah</title>
+  <link rel="icon" href="./assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fasthand&family=Geom:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/landing.css" />
+</head>
+<body class="landing-page">
+  <div id="top-loader" class="top-loader"></div>
+
+  <div id="app-loader" class="pl-root" data-exiting="false" role="progressbar" aria-label="Memuat halaman" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="pl-half pl-half--l"><div class="pl-bg"></div></div>
+    <div class="pl-half pl-half--r"><div class="pl-bg"></div></div>
+    <div class="pl-content">
+      <h1 class="pl-title" data-title="Selamat Datang Di SiRuang" aria-label="Selamat Datang Di SiRuang">Selamat Datang Di SiRuang</h1>
+      <div class="pl-row">
+        <span class="pl-pct pl-pct--l">0%</span>
+        <div class="pl-bar pl-bar--l" aria-hidden="true">
+          <div class="pl-orn-box">
+            <div class="pl-orn pl-orn--track"></div>
+            <div class="pl-glow"><div class="pl-orn pl-orn--fill"></div></div>
+          </div>
+        </div>
+        <div class="pl-logo">
+          <img class="pl-img" src="./assets/LogoSiRuangPolos.png" alt="Logo SiRuang" draggable="false" />
+        </div>
+        <div class="pl-bar pl-bar--r" aria-hidden="true">
+          <div class="pl-orn-box">
+            <div class="pl-orn pl-orn--track"></div>
+            <div class="pl-glow"><div class="pl-orn pl-orn--fill"></div></div>
+          </div>
+        </div>
+        <span class="pl-pct pl-pct--r">0%</span>
+      </div>
+      <p class="pl-status">
+        Loading<span class="pl-dot" style="animation-delay:0s">.</span><span class="pl-dot" style="animation-delay:0.15s">.</span><span class="pl-dot" style="animation-delay:0.3s">.</span>
+      </p>
+    </div>
+  </div>
+  <noscript><style>.pl-root{display:none !important}</style></noscript>
+
+  <div aria-hidden="true" class="nav-spacer"></div>
+  <header id="site-header" class="site-header">
+    <div class="nav-capsule">
+      <button id="nav-open-btn" type="button" class="nav-menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span class="nav-menu-label">MENU</span>
+        <span class="nav-menu-lines">
+          <span class="nav-menu-line nav-menu-line--1"></span>
+          <span class="nav-menu-line nav-menu-line--2"></span>
+          <span class="nav-menu-line nav-menu-line--3"></span>
+        </span>
+      </button>
+
+      <a href="#" data-smooth-scroll class="nav-logo-link" aria-label="SiRuang, ke beranda">
+        <span role="img" aria-label="SiRuang" class="adaptive-logo">
+          <span class="adaptive-logo__stage">
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__icon" />
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__text" />
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__dot" />
+          </span>
+        </span>
+      </a>
+
+      <a href="./pages/login.html" class="nav-login-btn">Masuk</a>
+    </div>
+  </header>
+
+  <div id="nav-drawer" class="nav-drawer-root" aria-hidden="true">
+    <div id="nav-drawer-backdrop" class="nav-drawer-backdrop"></div>
+    <aside id="main-nav" role="dialog" aria-modal="true" aria-label="Menu navigasi" class="nav-drawer-panel">
+      <div class="nav-drawer-top">
+        <span role="img" aria-label="SiRuang" class="adaptive-logo adaptive-logo--dark">
+          <span class="adaptive-logo__stage">
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__icon" />
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__text" />
+            <img src="./assets/LogoSiRuangDatar.png" alt="" draggable="false" class="adaptive-logo__layer adaptive-logo__dot" />
+          </span>
+        </span>
+        <button id="nav-close-btn" type="button" class="nav-drawer-close" aria-label="Tutup menu">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="nav-drawer-links">
+        <a href="#" data-smooth-scroll class="nav-drawer-link" style="transition-delay:150ms">
+          <span class="nav-drawer-num">01</span>Beranda
+        </a>
+        <a href="#data-real-time" data-smooth-scroll class="nav-drawer-link" style="transition-delay:220ms">
+          <span class="nav-drawer-num">02</span>Data RealTime
+        </a>
+        <a href="#fitur" data-smooth-scroll class="nav-drawer-link" style="transition-delay:290ms">
+          <span class="nav-drawer-num">03</span>Fitur
+        </a>
+        <a href="#cara-kerja" data-smooth-scroll class="nav-drawer-link" style="transition-delay:360ms">
+          <span class="nav-drawer-num">04</span>Cara Kerja
+        </a>
+      </nav>
+
+      <a href="./pages/login.html" class="nav-drawer-login">Masuk</a>
+    </aside>
+  </div>
+
+  <section class="landing-container hero-section">
+    <div class="hero-card reveal" data-mode="load" data-y="32" data-scale="0.985" data-duration="900">
+      <div class="hero-content">
+        <div class="hero-heading reveal" data-mode="load" data-y="22" data-delay="350">
+          <span class="hero-heading-main">SELAMAT DATANG DI&nbsp;</span>
+          <span class="hero-heading-brand">SiRuang</span>
+        </div>
+        <p class="hero-desc reveal" data-mode="load" data-y="22" data-delay="480">
+          Butuh ruangan sekarang? Cek slot kosong dan langsung booking sementara tanpa takut nabrak jadwal akademik kampus.
+        </p>
+      </div>
+      <div class="hero-image-wrap reveal" data-mode="load" data-x="56" data-y="0" data-delay="400" data-duration="950">
+        <img src="./assets/Landing/GedungSFD.png" alt="Gedung SFD" class="hero-image" />
+      </div>
+    </div>
+  </section>
+
+  <section data-nav-tone="light" id="data-real-time" class="landing-container realtime-section">
+    <h2 class="section-title-center reveal">Data Real-Time</h2>
+    <p class="section-subtitle-center reveal" data-delay="80">
+      Pantau ketersediaan ruangan di Gedung SFD, Gedung L Sipil, dan Gedung L Elektro secara langsung sebelum melakukan pengajuan.
+    </p>
+
+    <div class="gedung-tabs reveal" data-delay="160">
+      <button type="button" data-gedung-tab="sfd" aria-pressed="true" class="gedung-tab-btn is-active">Gedung SFD</button>
+      <button type="button" data-gedung-tab="ls" aria-pressed="false" class="gedung-tab-btn">Gedung L Sipil</button>
+      <button type="button" data-gedung-tab="le" aria-pressed="false" class="gedung-tab-btn">Gedung L Elektro</button>
+    </div>
+
+    <div id="floor-slider-container" class="floor-slider-wrap reveal" data-y="16"></div>
+  </section>
+
+  <div id="floor-preview-modal" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p id="modal-gedung-label" class="modal-eyebrow">Gedung SFD</p>
+          <h3 id="modal-floor-title" class="modal-title">Denah Lantai 3</h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body-map">
+        <div id="modal-map-box" class="modal-map-frame"></div>
+      </div>
+      <div class="modal-footer">
+        <span>Pratinjau Denah Interaktif (Publik)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="modal-denah-link" href="./pages/denah/sfd/lantai3.html" class="modal-cta" style="background:var(--color-surface-dark);">Lihat Denah Lengkap →</a>
+          <a href="./pages/login.html" class="modal-cta">Masuk untuk Booking Ruangan →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section data-nav-tone="light" class="landing-container responsive-section">
+    <div class="responsive-flex">
+      <div class="responsive-media reveal" data-y="32" data-duration="900">
+        <video src="./assets/Landing/Responsive.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" class="responsive-video"></video>
+      </div>
+      <div class="responsive-copy reveal" data-delay="120">
+        <p class="responsive-eyebrow">Akses Fleksibel Di Semua Perangkat</p>
+        <h2 class="responsive-title">Responsive Website</h2>
+        <p class="responsive-desc">
+          SiRuang dirancang responsif sehingga nyaman diakses dari ponsel maupun laptop. PJ kelas bisa mengecek status ruangan dari rumah atau saat di perjalanan, tanpa harus datang ke kampus hanya untuk memastikan ruangan kosong. Tidak perlu instal aplikasi tambahan, cukup buka lewat browser.
+        </p>
+        <a href="./pages/denah/sfd/index.html" class="responsive-cta">Lihat Denah</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-nav-tone="dark" class="problems-section">
+    <p class="problems-eyebrow reveal" data-y="16">Solusi Untuk Semua Pengguna Kampus</p>
+    <h2 class="problems-title reveal" data-y="20" data-delay="80">Masalah yang Diselesaikan</h2>
+
+    <div class="carousel-wrapper reveal" data-y="40" data-delay="120" data-duration="900">
+      <div id="testimonial-stage-outer" class="carousel-stage-outer">
+        <div id="testimonial-stage" class="carousel-stage"></div>
+      </div>
+      <div id="testimonial-dots" class="dot-indicator dot-indicator--dark" style="margin-top:32px;" role="tablist" aria-label="Indikator testimoni"></div>
+    </div>
+  </section>
+
+  <section data-nav-tone="light" id="fitur" class="features-section">
+    <p class="features-eyebrow reveal" data-y="16">Semua info ruangan, satu tempat</p>
+    <h2 class="features-title reveal" data-y="20" data-delay="80">Fitur Utama SiRuang</h2>
+    <p class="features-desc reveal" data-y="20" data-delay="160">
+      SiRuang membantu PJ kelas, dosen, dan mahasiswa melihat status ruangan, mengajukan booking, dan berkomunikasi dalam satu website.
+    </p>
+
+    <div class="features-grid">
+      <div tabindex="0" class="feature-card reveal" data-y="28" data-delay="0">
+        <span class="feature-icon-circle feature-icon-circle--map">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></svg>
+        </span>
+        <p class="feature-card-text">Lihat denah per lantai dan status ruangan secara real-time.</p>
+      </div>
+      <div tabindex="0" class="feature-card reveal" data-y="28" data-delay="80">
+        <span class="feature-icon-circle feature-icon-circle--cal">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+        </span>
+        <p class="feature-card-text">Ajukan ruangan yang kosong sesuai tanggal dan jam.</p>
+      </div>
+      <div tabindex="0" class="feature-card reveal" data-y="28" data-delay="160">
+        <span class="feature-icon-circle feature-icon-circle--seat">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V11" /><path d="M5 11h14v4H5zM7 15v5M17 15v5" /></svg>
+        </span>
+        <p class="feature-card-text">Cek jumlah bangku dan fasilitas sebelum memilih ruangan.</p>
+      </div>
+      <div tabindex="0" class="feature-card reveal" data-y="28" data-delay="240">
+        <span class="feature-icon-circle feature-icon-circle--chat">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" /></svg>
+        </span>
+        <p class="feature-card-text">Hubungi admin dan dosen, atau tanya chatbot kapan saja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-kerja" class="how-section">
+    <div data-nav-tone="dark" class="how-top-dark">
+      <div class="how-top-inner">
+        <p class="how-eyebrow reveal" data-y="16">Semua Info Ruangan, Satu Tempat</p>
+        <h2 class="how-title reveal" data-y="20" data-delay="80">Cara Kerja SiRuang</h2>
+      </div>
+    </div>
+
+    <div data-nav-tone="light" class="how-cards-wrap">
+      <div class="how-cards-container">
+        <div class="how-grid">
+          <div class="how-card reveal" data-y="36" data-delay="0">
+            <div class="how-badge"><div class="how-badge-inner">1</div></div>
+            <div class="how-img-wrap"><img src="./assets/Landing/Caker1.png" alt="Ilustrasi Pilih gedung dan lantai" class="how-img" /></div>
+            <h3 class="how-card-title">Pilih gedung dan lantai yang ingin kamu cek</h3>
+            <p class="how-card-desc">Tentukan Gedung L atau SFD, lalu pilih lantai untuk membuka denah ruangan yang ingin dicek.</p>
+          </div>
+          <div class="how-card reveal" data-y="36" data-delay="100">
+            <div class="how-badge"><div class="how-badge-inner">2</div></div>
+            <div class="how-img-wrap"><img src="./assets/Landing/Caker2.png" alt="Ilustrasi Lihat status ruangan" class="how-img" /></div>
+            <h3 class="how-card-title">Lihat status ruangan secara real-time</h3>
+            <p class="how-card-desc">Cek ruangan yang tersedia, dipesan, atau sedang terpakai secara real-time, lengkap dengan fasilitasnya.</p>
+          </div>
+          <div class="how-card reveal" data-y="36" data-delay="200">
+            <div class="how-badge"><div class="how-badge-inner">3</div></div>
+            <div class="how-img-wrap"><img src="./assets/Landing/Caker3.png" alt="Ilustrasi Ajukan booking" class="how-img" /></div>
+            <h3 class="how-card-title">Ajukan booking untuk ruangan yang kosong</h3>
+            <p class="how-card-desc">Pilih ruangan yang kosong, tentukan tanggal dan jam, lalu kirim pengajuan langsung dari website.</p>
+          </div>
+          <div class="how-card reveal" data-y="36" data-delay="300">
+            <div class="how-badge"><div class="how-badge-inner">4</div></div>
+            <div class="how-img-wrap"><img src="./assets/Landing/Caker4.png" alt="Ilustrasi Dapatkan konfirmasi" class="how-img" /></div>
+            <h3 class="how-card-title">Dapatkan konfirmasi langsung</h3>
+            <p class="how-card-desc">Terima status pengajuan dan notifikasi, atau tanya lewat chat bila ada kendala.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-nav-tone="dark" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-brand-line1">
+          Mengenal <span class="footer-wordmark">SiRuang</span>
+        </p>
+        <p class="footer-indent">Lebih</p>
+        <p>Dekat</p>
+      </div>
+
+      <div class="footer-nav">
+        <a href="#" data-smooth-scroll class="footer-nav-link">
+          <span class="footer-nav-num">01</span>
+          <span class="footer-nav-text">Beranda</span>
+        </a>
+        <a href="#data-real-time" data-smooth-scroll class="footer-nav-link">
+          <span class="footer-nav-num">02</span>
+          <span class="footer-nav-text">Data RealTime</span>
+        </a>
+        <a href="#fitur" data-smooth-scroll class="footer-nav-link">
+          <span class="footer-nav-num">03</span>
+          <span class="footer-nav-text">Fitur</span>
+        </a>
+        <a href="#cara-kerja" data-smooth-scroll class="footer-nav-link">
+          <span class="footer-nav-num">04</span>
+          <span class="footer-nav-text">Cara Kerja</span>
+        </a>
+      </div>
+
+      <div class="footer-contact">
+        <a href="mailto:siruang@unj.ac.id">siruang@unj.ac.id</a>
+        <a href="tel:+6281234567890">+62 812 3456 7890</a>
+        <hr class="footer-divider" />
+        <a href="https://siruang.unj.ac.id" target="_blank" rel="noopener noreferrer">siruang.unj.ac.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/core/loader.js"></script>
+  <script src="./js/core/animations.js"></script>
+  <script src="./js/core/navbar.js"></script>
+  <script src="./js/core/ui.js"></script>
+  <script src="./js/data/denah-svgs.js"></script>
+  <script src="./js/data/landing-data.js"></script>
+  <script src="./js/pages/landing.js"></script>
+</body>
+</html>

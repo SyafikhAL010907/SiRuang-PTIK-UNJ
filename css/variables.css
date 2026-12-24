@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geom:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+
+  --color-primary: #183449;        /* Warna utama brand: judul utama, tombol primer, header/kartu gelap */
+  --color-primary-hover: #2B5474;  /* State hover untuk tombol/elemen primary */
+  --color-primary-deep: #0B192C;   /* Biru sangat gelap untuk kontras tinggi & latar gelap */
+  --color-primary-darker: #0d1d2a; /* Variasi gelap untuk gradasi/bayangan kartu */
+  --color-secondary: #588CBC;      /* Warna sekunder: tombol aksi, link/hover, bar eyebrow, highlight */
+  --color-accent-sky: #38BDF8;     /* Aksen biru langit untuk indikator/highlight terang */
+  --color-accent-blue: #0284C7;    /* Aksen biru info / link aktif */
+  --color-accent-gold: #C2AC72;    /* Aksen emas untuk badge/dekorasi khusus */
+
+  --color-white: #FFFFFF;          /* Latar kartu, modal, input, dan teks di atas latar gelap */
+  --color-text-light: #FCFCFC;     /* Teks putih lembut di atas background gelap */
+  --color-surface-soft: #F8FAFB;   /* Latar dasar halaman dashboard (di bawah motif Batik) */
+  --color-surface-slate: #F8FAFC;  /* Permukaan kartu sekunder, toolbar, dan header tabel */
+  --color-border-soft: #EFEFEF;    /* Garis pembatas/border tipis yang halus */
+  --color-text-soft: #E3E3E3;      /* Teks abu sangat terang di atas area gelap */
+  --color-cloud-veil: #E0E0E0;     /* Garis pemisah / border elemen netral */
+  --color-card-gray: #D9D9D9;      /* Latar kartu netral / placeholder area */
+  --color-progress-fill: #D8D8D8;  /* Track/isian dasar progress bar */
+  --color-text-muted: #B8B8B8;     /* Teks non-aktif / keterangan sekunder */
+  --color-moonlit-silver: #B3B3B3; /* Ikon/border sekunder abu terang */
+  --color-urban-fog: #848484;      /* Teks sub-keterangan / placeholder input */
+  --color-ironclad-grey: #565656;  /* Teks paragraf / isi konten abu gelap */
+  --color-charcoal-noir: #2B2B2B;  /* Teks konten gelap / sub-heading */
+  --color-surface-dark: #1C1C1C;   /* Permukaan kartu/drawer mode gelap */
+  --color-text-deep: #07111E;      /* Teks judul dengan kontras sangat tinggi */
+  --color-black: #000000;          /* Hitam pekat untuk bayangan/teks kontras penuh */
+
+  --tint-map-bg: #E4EEE9;          /* Latar lembut kartu fitur Denah / Peta */
+  --tint-map-fg: #4E7A5C;          /* Warna ikon/teks kartu fitur Denah / Peta */
+  --tint-cal-bg: #FBE6EC;          /* Latar lembut kartu fitur Jadwal / Kalender */
+  --tint-cal-fg: #D0507A;          /* Warna ikon/teks kartu fitur Jadwal / Kalender */
+  --tint-seat-bg: #E6E9F7;         /* Latar lembut kartu fitur Kapasitas / Kursi */
+  --tint-seat-fg: #4F5FB5;         /* Warna ikon/teks kartu fitur Kapasitas / Kursi */
+  --tint-chat-bg: #F1EAE0;         /* Latar lembut kartu fitur Chat / Konsultasi */
+  --tint-chat-fg: #8A6D3B;         /* Warna ikon/teks kartu fitur Chat / Konsultasi */
+
+  --color-wa-green: #25d366;       /* Tombol/ikon WhatsApp hijau utama */
+  --color-wa-light-green: #dcf8c6; /* Bubble chat pengirim ala WhatsApp */
+  --color-wa-dark-green: #075e54;  /* Header/aksen WhatsApp hijau tua */
+  --color-wa-teal: #128c7e;        /* Aksen WhatsApp hijau kebiruan */
+  --color-wa-gray: #f0f2f5;        /* Latar area chat / bubble abu-abu */
+
+  --gradient-hero: linear-gradient(90deg, #183449 0%, #588CBC 100%);       /* Gradien banner/hero utama */
+  --gradient-chat-admin: linear-gradient(135deg, #183449 0%, #285577 100%); /* Gradien header/bubble chat admin */
+
+  --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, Helvetica, sans-serif; /* Font utama UI & dashboard */
+  --font-geom: 'Geom', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;             /* Font navbar, preloader & denah */
+  --font-fasthand: 'Fasthand', cursive, serif;                                                              /* Font tulisan tangan aksen di landing */
+
+  --slate-100: #f1f5f9;            /* Latar halus & border ringan tabel/kartu */
+  --slate-200: #e2e8f0;            /* Border input, kartu & garis pemisah */
+  --slate-300: #cbd5e1;            /* Ikon panah & border tombol sekunder */
+  --slate-400: #94a3b8;            /* Teks keterangan, waktu & placeholder */
+  --slate-500: #64748b;            /* Teks sub-judul & label sekunder */
+  --slate-600: #475569;            /* Teks isi menengah & ikon netral */
+  --slate-700: #334155;            /* Teks isi gelap & sub-heading */
+  --slate-800: #1e293b;            /* Teks judul kartu & heading utama */
+  --slate-900: #0f172a;            /* Teks judul kontras tinggi & tombol kembali */
+
+  --color-primary-tint: #e4ebf2;   /* Latar tint lembut bernuansa biru primary */
+  --color-primary-deep-hover: #122838; /* Hover gelap untuk tombol biru primary */
+  --color-slate-ink: #0b1220;      /* Teks gelap pekat pada tabel/modal */
+  --color-gray-900: #111827;       /* Teks utama & tombol gelap tabel relasi */
+  --color-gray-800: #1f2937;       /* Hover tombol gelap tabel relasi */
+
+  --color-danger: #e11d48;         /* Warna utama error, tolak & keluar akun */
+  --color-danger-dark: #be123c;    /* Hover teks/tombol merah error */
+  --color-danger-red: #dc2626;     /* Teks peringatan wajib/hapus */
+  --color-danger-soft: #fff1f2;    /* Latar lembut tombol keluar/error */
+  --color-danger-tint: #ffe4e6;    /* Latar hover error/hapus */
+  --color-danger-border: #fecdd3;  /* Border kartu/tombol error */
+  --color-rose: #f43f5e;           /* Aksen merah muda badge/hapus */
+
+  --color-success: #047857;        /* Teks hijau status disetujui/berhasil */
+  --color-success-mid: #059669;    /* Tombol hijau ekspor/konfirmasi */
+  --color-success-deep: #15803d;   /* Teks hijau gelap status aktif */
+  --color-success-bg: #ecfdf5;     /* Latar lembut status berhasil */
+  --color-success-border: #a7f3d0; /* Border status berhasil */
+
+  --color-warning: #d97706;        /* Teks kuning status menunggu */
+  --color-warning-dark: #b45309;   /* Teks amber gelap badge bersyarat */
+  --color-warning-bg: #fffbeb;     /* Latar lembut status menunggu */
+
+  --color-info-bg: #eff6ff;        /* Latar biru muda tombol/badge info */
+  --color-info-tint: #dbeafe;      /* Latar biru lembut kartu/ikon */
+  --color-info-border: #bfdbfe;    /* Border biru lembut hover */
+  --color-info-deep: #1d4ed8;      /* Teks biru gelap info/badge */
+  --color-indigo-bg: #eef2ff;      /* Latar indigo lembut */
+  --color-indigo: #4f46e5;         /* Aksen indigo ikon/badge */
+  --color-cyan-bg: #ecfeff;        /* Latar cyan lembut */
+  --color-cyan: #0891b2;           /* Aksen cyan ikon/badge */
+  --color-orange-bg: #ffedd5;      /* Latar oranye lembut gedung sipil */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* Kurva animasi transisi halus */
+
+  --container-max: 1440px;                    /* Lebar maksimal kontainer utama */
+}
+
+body {
+  font-family: var(--font-jakarta);
+}
+
+h1, h2, h3, h4, h5, h6,
+.dash-welcome-title,
+.ad-title,
+.pj-subview-title,
+.prof-title,
+.auth-title,
+.dos-app-title,
+.footer-brand,
+.footer-nav-text {
+  font-family: var(--font-geom);
+}

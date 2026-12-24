@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manajemen akun pengguna, filter prodi/angkatan, dan status peran di SiRuang UNJ." />
+  <title>Manajemen Akun — Admin Dev | SiRuang</title>
+  <link rel="icon" href="../../assets/LogoSiRuangPolos.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard-base.css" />
+  <link rel="stylesheet" href="../../css/profile.css" />
+  <link rel="stylesheet" href="../../css/user.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <link rel="stylesheet" href="../../css/mobile-nav.css" />
+</head>
+<body class="dash-shell is-subview-open" data-mobile-role="admindev" data-page="accounts">
+
+  <div class="dash-main">
+    <main class="dash-scroll">
+      <div class="dash-lane">
+        <section data-dash-panel="accounts" aria-label="Panel accounts">
+          <div class="ad-subview">
+            <header class="ad-topbar ad-s26">
+              <button type="button" data-dash-tab="home" data-nav-back class="ad-back-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+                <span>Kembali ke Dashboard</span>
+              </button>
+              <button type="button" class="ad-btn-sm ad-s27" data-action-toast="Data akun disegarkan.">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Segarkan</span>
+              </button>
+            </header>
+            <div class="ad-content">
+              <div class="acc-head"><div><h1 class="ad-title">Manajemen Akun</h1><p class="ad-subtitle">Kelola data dan hak akses akun pengguna dalam sistem</p></div>
+<button type="button" class="acc-add" data-action-toast="Fitur Tambah Hubungan belum tersedia.">+ Tambah Hubungan</button></div>
+<div class="ad-tabs-row ad-s28">
+                  <button type="button" class="ad-tab-btn ad-s29" data-ad-acc-tab="pending">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Pengajuan Akun</span>
+                    <span class="ad-s30">2</span>
+                  </button>
+                  <button type="button" class="ad-tab-btn is-active ad-s29" data-ad-acc-tab="users">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Akun Terdaftar</span>
+                    <span class="ad-s31">48</span>
+                  </button>
+                </div>
+<div class="ad-card rt-card acc-card">
+<div class="rt-toolbar acc-toolbar">
+<span id="acc-selected" class="rt-pill">1 dipilih</span><span class="rt-total">/ 48 data</span>
+<label class="rt-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="ad-acc-search" placeholder="Cari pengguna..." /></label>
+<select class="rt-select" id="acc-prodi" aria-label="Semua Prodi"><option value="">Semua Prodi</option><option value="PTIK">PTIK</option><option value="Sistem &amp; Keamanan">Sistem &amp; Keamanan</option><option value="Teknik Informatika">Teknik Informatika</option></select>
+<select class="rt-select" id="acc-angkatan" aria-label="Angkatan"><option value="">Angkatan</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+<select class="rt-select" id="acc-kelas" aria-label="Kelas"><option value="">Kelas</option><option value="A">Kelas A</option><option value="B">Kelas B</option><option value="C">Kelas C</option><option value="D">Kelas D</option></select>
+<select class="rt-select" id="ad-acc-role-filter" aria-label="Role"><option value="ALL">Role</option><option value="admin">Admin</option><option value="dosen">Dosen</option><option value="pj_kelas">PJ Kelas</option><option value="user">Mahasiswa</option></select>
+<button type="button" class="rt-filter" data-action-toast="Filter lanjutan belum tersedia."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M9 16v4"/></svg>Filter</button>
+</div>
+<div data-ad-acc-panel="users">
+<div class="ad-table-wrap"><table class="rt-table acc-table">
+<thead><tr><th><input type="checkbox" id="acc-check-all" class="rt-check rt-hide" aria-label="Pilih semua" /></th><th>Pengguna &amp; Identitas</th><th>Role</th><th>Kelas / Prodi</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr class="ad-acc-row" data-role="admin" data-prodi="Sistem &amp; Keamanan" data-angkatan="" data-kelas="A">
+<td><input type="checkbox" class="rt-check acc-check" aria-label="Pilih Admin Prodi" checked /></td>
+<td><div class="rt-person"><span class="rt-avatar is-blue">VD</span><div><div class="rt-name">Admin Prodi</div><div class="rt-muted">-</div></div></div></td>
+<td><span class="acc-role is-admin">Admin</span></td>
+<td><div class="acc-kelas">Kelas A</div><div class="rt-muted">Sistem &amp; Keamanan</div></td>
+<td><div class="rt-actions"><button type="button" title="Edit Profil" aria-label="Edit Admin Prodi" data-action-toast="Edit profil Admin Prodi."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button type="button" title="Hapus Akun" aria-label="Hapus Admin Prodi" data-action-toast="Hapus akun Admin Prodi (Simulasi)."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/></svg></button></div></td>
+</tr>
+<tr class="ad-acc-row" data-role="user" data-prodi="PTIK" data-angkatan="2024" data-kelas="C">
+<td><input type="checkbox" class="rt-check acc-check" aria-label="Pilih Raihan Saputra" /></td>
+<td><div class="rt-person"><span class="rt-avatar is-violet">RS</span><div><div class="rt-name">Raihan Saputra</div><div class="rt-muted">NIM: 1512625002</div></div></div></td>
+<td><span class="acc-role is-mhs">Mahasiswa</span></td>
+<td><div class="acc-kelas">Kelas C</div><div class="rt-muted">PTIK · 2024</div></td>
+<td><div class="rt-actions"><button type="button" title="Edit Profil" aria-label="Edit Raihan Saputra" data-action-toast="Edit profil Raihan Saputra."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button type="button" title="Hapus Akun" aria-label="Hapus Raihan Saputra" data-action-toast="Hapus akun Raihan Saputra (Simulasi)."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/></svg></button></div></td>
+</tr>
+<tr class="ad-acc-row" data-role="user" data-prodi="PTIK" data-angkatan="2024" data-kelas="C">
+<td><input type="checkbox" class="rt-check acc-check" aria-label="Pilih Abdullah Zikri" /></td>
+<td><div class="rt-person"><span class="rt-avatar is-amber">AZ</span><div><div class="rt-name">Abdullah Zikri</div><div class="rt-muted">NIM: 1512625003</div></div></div></td>
+<td><span class="acc-role is-mhs">Mahasiswa</span></td>
+<td><div class="acc-kelas">Kelas C</div><div class="rt-muted">PTIK · 2024</div></td>
+<td><div class="rt-actions"><button type="button" title="Edit Profil" aria-label="Edit Abdullah Zikri" data-action-toast="Edit profil Abdullah Zikri."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button type="button" title="Hapus Akun" aria-label="Hapus Abdullah Zikri" data-action-toast="Hapus akun Abdullah Zikri (Simulasi)."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/></svg></button></div></td>
+</tr>
+<tr class="ad-acc-row" data-role="user" data-prodi="PTIK" data-angkatan="2024" data-kelas="B">
+<td><input type="checkbox" class="rt-check acc-check" aria-label="Pilih Maulana Syafikh Alkhudri" /></td>
+<td><div class="rt-person"><span class="rt-avatar is-cyan">MS</span><div><div class="rt-name">Maulana Syafikh Alkhudri</div><div class="rt-muted">NIM: 1512625004</div></div></div></td>
+<td><span class="acc-role is-mhs">Mahasiswa</span></td>
+<td><div class="acc-kelas">Kelas B</div><div class="rt-muted">PTIK · 2024</div></td>
+<td><div class="rt-actions"><button type="button" title="Edit Profil" aria-label="Edit Maulana Syafikh Alkhudri" data-action-toast="Edit profil Maulana Syafikh Alkhudri."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button type="button" title="Hapus Akun" aria-label="Hapus Maulana Syafikh Alkhudri" data-action-toast="Hapus akun Maulana Syafikh Alkhudri (Simulasi)."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/></svg></button></div></td>
+</tr>
+<tr class="ad-acc-row" data-role="dosen" data-prodi="Teknik Informatika" data-angkatan="" data-kelas="">
+<td><input type="checkbox" class="rt-check acc-check" aria-label="Pilih Dr. Rahmawati, M.T." /></td>
+<td><div class="rt-person"><span class="rt-avatar is-indigo">DR</span><div><div class="rt-name">Dr. Rahmawati, M.T.</div><div class="rt-muted">NIDN: 0412098201</div></div></div></td>
+<td><span class="acc-role is-dosen">Dosen</span></td>
+<td><div class="acc-kelas">Dosen Pengampu</div><div class="rt-muted">Teknik Informatika</div></td>
+<td><div class="rt-actions"><button type="button" title="Edit Profil" aria-label="Edit Dr. Rahmawati, M.T." data-action-toast="Edit profil Dr. Rahmawati, M.T.."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button><button type="button" title="Hapus Akun" aria-label="Hapus Dr. Rahmawati, M.T." data-action-toast="Hapus akun Dr. Rahmawati, M.T. (Simulasi)."><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M5 6l1 15h12l1-15M10 11v6M14 11v6"/></svg></button></div></td>
+</tr>
+</tbody></table></div>
+<div class="rt-footer">
+  <span>Tampilkan</span><select class="rt-select rt-size" aria-label="Data per halaman"><option>10</option><option>25</option><option>50</option></select><span>data per halaman</span>
+  <span class="rt-range">Menampilkan 1 - 6 dari 48 data</span>
+  <nav class="rt-pages" aria-label="Halaman"><button type="button" disabled aria-label="Sebelumnya">‹</button><button type="button" class="is-active" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><span>…</span><button type="button">10</button><button type="button" aria-label="Berikutnya">›</button></nav>
+</div>
+</div>
+<div class="ad-table-wrap" data-ad-acc-panel="pending" hidden>
+                  <table class="ad-table">
+                    <thead><tr><th>Pemohon</th><th>Role diajukan</th><th>Informasi akademik &amp; kontak</th><th>Waktu pengajuan</th><th class="ad-s32">Verifikasi</th></tr></thead>
+                    <tbody>
+                      <tr class="ad-acc-row" data-role="pj_kelas">
+                        <td>
+                          <div class="ad-s33">
+                            <span class="ad-s34">FN</span>
+                            <div>
+                              <div class="ad-s35">Fajar Nugroho</div>
+                              <div class="ad-s36">NIM <strong>1512625088</strong></div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="ad-s37">
+                            <span class="ad-s38"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                            PJ Kelas
+                          </span>
+                        </td>
+                        <td>
+                          <div class="ad-s39">PTIK A · PTIK (2025)</div>
+                          <div class="ad-s40">fajar.nugroho@unj.ac.id</div>
+                        </td>
+                        <td>
+                          <div class="ad-s39">21 Des 2026</div>
+                          <div class="ad-s40">Berlaku s/d 28 Des 2026</div>
+                        </td>
+                        <td>
+                          <div class="ad-s41">
+                            <button class="ad-s42" type="button" title="Setujui" aria-label="Setujui" data-action-toast="Pendaftaran Fajar Nugroho disetujui."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                            <button class="ad-s43" type="button" title="Tolak" aria-label="Tolak" data-action-toast="Pendaftaran Fajar Nugroho ditolak."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="ad-acc-row" data-role="dosen">
+                        <td>
+                          <div class="ad-s33">
+                            <span class="ad-s44">SR</span>
+                            <div>
+                              <div class="ad-s35">Siti Rahmawati</div>
+                              <div class="ad-s36">NIP <strong>198503112010122001</strong></div>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="ad-s45">
+                            <span class="ad-s46"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                            Dosen
+                          </span>
+                        </td>
+                        <td>
+                          <div class="ad-s39">Dept. Pendidikan Teknik Elektro</div>
+                          <div class="ad-s40">siti.rahmawati@unj.ac.id · WA: 081299887766</div>
+                        </td>
+                        <td>
+                          <div class="ad-s39">20 Des 2026</div>
+                          <div class="ad-s40">Berlaku s/d 27 Des 2026</div>
+                        </td>
+                        <td>
+                          <div class="ad-s41">
+                            <button class="ad-s42" type="button" title="Setujui" aria-label="Setujui" data-action-toast="Pendaftaran Siti Rahmawati disetujui."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                            <button class="ad-s43" type="button" title="Tolak" aria-label="Tolak" data-action-toast="Pendaftaran Siti Rahmawati ditolak."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/core/dashboard-shell.js"></script>
+  <script src="../../js/core/ui.js"></script>
+  <script src="../../js/core/profile.js"></script>
+  <script src="../../js/data/dashboard-data.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
+  <script src="../../js/core/mobile-nav.js"></script>
+</body>
+</html>
