@@ -313,22 +313,20 @@
 
 .nav-drawer-login:hover { opacity: 0.9; }
 
-@media (max-width: 1023px) {
-  .nav-capsule { gap: 16px; }
-  .nav-logo-link {
-    position: static;
-    left: auto;
-    top: auto;
-    transform: none;
-    margin-left: auto;
-  }
-}
-
 @media (max-width: 639px) {
   .nav-spacer { height: 70px; }
   .site-header { height: 70px; padding: 0 12px; }
-  .nav-capsule { height: 52px; padding: 0 20px; border-radius: 16px; }
-  .adaptive-logo { height: 27.7px; }
+  .nav-capsule { height: 52px; padding: 0 16px; border-radius: 16px; }
+  .nav-menu-btn { gap: 8px; }
+  .nav-menu-label { font-size: 12px; letter-spacing: 0.22em; }
+  .nav-menu-line--1 { width: 20px; }
+  .nav-menu-line--2 { width: 15px; }
+  .nav-menu-line--3 { width: 10px; }
+  .nav-logo-link {
+    left: calc(100% - 16px);
+    transform: translate(-100%, -50%);
+  }
+  .adaptive-logo { height: 25px; }
 }
 
 @media (min-width: 640px) {
