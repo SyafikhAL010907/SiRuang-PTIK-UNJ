@@ -30,13 +30,13 @@
   --color-text-deep: #07111E;      /* Teks judul dengan kontras sangat tinggi */
   --color-black: #000000;          /* Hitam pekat untuk bayangan/teks kontras penuh */
 
-  --tint-map-bg: #E4EEE9;          /* Latar lembut kartu fitur Denah / Peta */
+  --tint-map-bg: #E7F0EC;          /* Latar lembut kartu fitur Denah / Peta */
   --tint-map-fg: #4E7A5C;          /* Warna ikon/teks kartu fitur Denah / Peta */
-  --tint-cal-bg: #FBE6EC;          /* Latar lembut kartu fitur Jadwal / Kalender */
+  --tint-cal-bg: #FCF3F5;          /* Latar lembut kartu fitur Jadwal / Kalender */
   --tint-cal-fg: #D0507A;          /* Warna ikon/teks kartu fitur Jadwal / Kalender */
-  --tint-seat-bg: #E6E9F7;         /* Latar lembut kartu fitur Kapasitas / Kursi */
+  --tint-seat-bg: #E8EBF5;         /* Latar lembut kartu fitur Kapasitas / Kursi */
   --tint-seat-fg: #4F5FB5;         /* Warna ikon/teks kartu fitur Kapasitas / Kursi */
-  --tint-chat-bg: #F1EAE0;         /* Latar lembut kartu fitur Chat / Konsultasi */
+  --tint-chat-bg: #F4F0EC;         /* Latar lembut kartu fitur Chat / Konsultasi */
   --tint-chat-fg: #8A6D3B;         /* Warna ikon/teks kartu fitur Chat / Konsultasi */
 
   --color-wa-green: #25d366;       /* Tombol/ikon WhatsApp hijau utama */

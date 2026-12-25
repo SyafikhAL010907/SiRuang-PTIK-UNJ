@@ -45,6 +45,7 @@ WebDesSiRuang/
 ├── landing.html                # Landing Page utama SiRuang
 ├── 404.html                    # Halaman 404 fallback GitHub Pages
 ├── README.md                   # Dokumentasi & alur sistem
+├── WebDesProject.md            # Lembar Kerja UAS Desain Web (Bagian A & B)
 │
 ├── pages/                      # Seluruh halaman (76 HTML di pages/ + 3 root = 79 HTML)
 │   ├── login.html              # Halaman Masuk (Login)
@@ -107,8 +108,8 @@ WebDesSiRuang/
 │   ├── sfd-floor.css           # Style denah lantai & 3D
 │   └── mobile-nav.css          # Style BottomNav, Extend Detail & Mobile/Tab
 │
-├── js/                         # Script Vanilla JS
-│   ├── core/                   # Utilitas & navigasi
+├── js/                         # Script Vanilla JS (31 JS)
+│   ├── core/                   # Utilitas & navigasi (7 JS)
 │   │   ├── animations.js       # Observer animasi reveal
 │   │   ├── dashboard-shell.js  # Injeksi sinkron Sidebar, Topbar, MobileNav & Modal untuk PJ/AdminDev
 │   │   ├── loader.js           # Kontrol AppLoader batik
@@ -177,10 +178,14 @@ WebDesSiRuang/
 |---|---|
 | `pages/user/index.html` | **Dashboard Mahasiswa / User**. Terdiri dari: **(1) Sidebar Desktop & Mini Rail**: hero card sambutan, seksi *Panduan Cepat* (tombol modal *Template Pertanyaan* & *Cari Admin Gedung*), daftar room chat (*Admin UNJ Official* & *Admin Gedung SFD/LE/LS*), serta tombol *Keluar Akun*; **(2) Panel Home**: topbar pencarian ruangan + chip profil, banner welcome, **4 Kartu Shortcut** (`Total Ruangan`, `Tersedia`, `Sedang Dipakai`, `Bantuan`), dan **3 Kartu Foto Denah Gedung** (`LE`, `SFD`, `LS`); **(3) Panel Chat Room**: header partner (tombol back Mobile `←`, avatar, badge `OFFICIAL`, search pesan, tombol tutup `×`), area gelembung pesan, input pesan + lampiran, serta modal Template & Pilih Admin Gedung; **(4) Panel Profile**: form *Informasi Profil* (avatar + field data diri + auto-link WhatsApp), card *Peran Anda*, card *Akses & Fitur*, serta card *Keluar Akun*; **(5) Mobile View**: curved header, 4 mini stat, card konsultasi, daftar chat, & BottomNav 4 tab (`Home`, `Denah`, `Chat`, `Profil`). |
 
-#### 4) Portal Penanggung Jawab Kelas (`pages/pj/`)
+#### 4) Portal Penanggung Jawab Kelas (`pages/pj/` — 5 HTML)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
 |---|---|
-| `pages/pj/index.html` | **Dashboard PJ Kelas**. Terdiri dari: **(1) Sidebar & Mini Rail**: hero card PJ Kelas, menu navigasi (`Dashboard`, `Check-in Ruangan`, `Riwayat Booking`), Panduan Cepat, daftar room chat (*Admin UNJ*, *Admin Gedung*, & *Dosen Pengampu*), dan *Keluar Akun*; **(2) Panel Home**: banner notifikasi jadwal siap check-in (`R.301`), **4 Kartu Shortcut**, dan **3 Kartu Foto Denah Gedung**; **(3) Panel Check-in Ruangan**: header subview, card *Tata Tertib Check-in*, dan grid kartu ruangan siap presensi lengkap dengan tombol konfirmasi Check-in; **(4) Panel Riwayat Booking**: header dengan tombol *Ekspor Excel*, *Segarkan*, & *Ajukan Peminjaman*, bar pencarian, filter pill 6 status (`Semua Status`, `Menunggu`, `Terjadwal`, `Berlangsung`, `Selesai`, `Ditolak`), dan grid kartu riwayat detail (kode ruang, matkul, tanggal, jam, dosen, admin, & badge status); **(5) Panel Chat Room**: mendukung lampiran hingga 5 file, preview lampiran, & modal Template Pertanyaan; **(6) Panel Profile**: form profil + card *Notifikasi Web Push* + card *Keluar Akun*; **(7) Mobile View**: curved header, stat 2×2, card konsultasi, panel Denah & Chatlist, serta BottomNav 5 tab (`Home`, `Denah`, `Chat`, `Booking`, `Profil`). |
+| `pages/pj/index.html` | **Dashboard PJ Kelas**. Berisi kerangka dari `dashboard-shell.js`, banner notifikasi jadwal siap check-in, **4 Kartu Shortcut**, **3 Kartu Foto Denah Gedung**, serta tampilan Mobile/Tablet (`Home`, `Denah`, `Chatlist`, BottomNav 5 tab). |
+| `pages/pj/checkin.html` | **Jadwal & Check-in Ruangan PJ**. Berisi header subview, card *Tata Tertib Check-in*, dan grid kartu/extend-detail ruangan siap presensi lengkap dengan tombol konfirmasi Check-in. |
+| `pages/pj/bookings.html` | **Riwayat Pengajuan Booking PJ**. Berisi tombol *Ekspor Excel*, *Segarkan*, & *Ajukan Peminjaman*, bar pencarian, filter pill 6 status, dan daftar kartu/extend-detail riwayat booking. |
+| `pages/pj/chat.html` | **Chat & Konsultasi PJ**. Mendukung daftar room chat (*Admin UNJ*, *Admin Gedung*, & *Dosen*), lampiran hingga 5 file, modal Template Pertanyaan, serta animasi sembunyi BottomNav saat roomchat dibuka. |
+| `pages/pj/profile.html` | **Profil PJ Kelas**. Form profil lengkap dengan avatar, auto-link WhatsApp, card *Notifikasi Web Push*, dan card *Keluar Akun*. |
 
 #### 5) Portal Dosen (`pages/dosen/`)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
@@ -188,12 +193,19 @@ WebDesSiRuang/
 | `pages/dosen/index.html` | **Dashboard Dosen Pengampu**. Terdiri dari: **(1) Sidebar & Mini Rail**: hero card Dosen, menu *Persetujuan Booking*, Panduan Cepat, daftar chat (*Admin UNJ*, *Admin Gedung*, *PJ Kelas*), dan *Keluar Akun*; **(2) Panel Home**: welcome banner, **4 Kartu Statistik Pengajuan** (`Total Pengajuan`, `Menunggu ACC`, `Disetujui`, `Ditolak`), banner shortcut menuju `review.html`, dan **3 Kartu Foto Denah Gedung**; **(3) Panel Chat Room**: header dengan tombol back Mobile `←` ke daftar chat, gelembung pesan, & bar kirim pesan; **(4) Panel Profile**: form profil NIP/Email/WA, card *Peran Anda*, card *Akses & Fitur*, dan card *Keluar Akun*; **(5) Mobile View**: header mobile, panel Denah & Chatlist, serta BottomNav 5 tab (`Home`, `Denah`, `Chat`, `Pengajuan`, `Profil`). |
 | `pages/dosen/review.html` | **Halaman Persetujuan Booking Dosen**. Berisi: **(1) Header Aplikasi**: tombol Kembali ke halaman sebelumnya, info *Dosen Pengampu · Gedung SFD*, judul, & tombol Segarkan; **(2) Toolbar Tab & Pencarian**: tab *Menunggu Persetujuan* (badge jumlah) dan *Riwayat Keputusan*, serta input cari matkul/PJ/ruangan; **(3) Daftar Kartu Pengajuan**: tile tanggal (hari, tanggal, bulan), nama mata kuliah, pill SKS & waktu relatif, nama & NIM pemohon PJ Kelas, lokasi ruangan & jam, serta tombol aksi **Setujui** & **Tolak**; **(4) Panel Chat & Profile** terintegrasi lengkap dengan tombol back Mobile dan BottomNav. |
 
-#### 6) Portal AdminDev (`pages/admin/`)
+#### 6) Portal AdminDev (`pages/admin/` — 10 HTML)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
 |---|---|
-| `pages/admin/admin-dev.html` | **Panel Kendali Utama AdminDev**. Terdiri dari: **(1) Sidebar & Mini Rail**: hero card Admin SiRuang + badge respon + toggle **Auto-Response AI**, input cari user/pesan, tombol **Mode Hapus** (checklist bulk delete), tab `Unreading`/`Reading`/`Bless Chat`, daftar room chat, dan *Keluar Akun*; **(2) Home Web/Tab**: **5 Kartu Statistik** (`Total Chat`, `Unread`, `Reading`, `Sistem AI`, `User Online`), split layout **Card Hitam Manajemen Role Access** (berisi 3 kartu putih) + **Card Denah Gedung** (3 kartu gedung), dan **2 Kartu Bawah** (*Pengajuan Booking Ruangan* & *Import Jadwal Resmi SIAKAD*); **(3) Home Mobile**: sticky curved header + float card AI, kartu profil ringkas, 5 stat grid, card hitam 5 tile manajemen, 3 tile denah, & kartu tips; **(4) 5 Sub-halaman Manajemen**: *(a) Konfigurasi Role Akses* (`thead` hitam, kolom No/Role/C/R/U/D/Status/Aksi, switch hijau), *(b) Manajemen Akun* (tab *Pengajuan Akun* & *Akun Terdaftar*, search, filter role, RoleBadge, tombol Lock/Edit/Hapus), *(c) Manajemen Relasi Mata Kuliah* (checkbox massal, search live dosen/PJ/matkul, avatar inisial), *(d) Monitoring Booking* (badge *Mode: View-Only*, 8 pill filter status, search, tombol *Ekspor Excel*, tabel 6 kolom), *(e) Import Jadwal Resmi SIAKAD* (unduh template, dropzone upload, checkbox hapus dummy, filter hari, & tabel jadwal); **(5) Modal Bless Chat**: popup backdrop blur (target *Active Room* / *Semua Akun* / *Pilih User*, search user, templat cepat, textarea, lampiran); **(6) Panel Chat, Denah Mobile, Profile (`Akses & Menu`), & BottomNav 5 Tab** (`Home`, `Message`, `Managemen` dengan popup animasi spring 5 menu, `Denah`, `Profile`). |
-| `pages/admin/registration.html` | **Halaman Verifikasi Registrasi Akun**. Halaman khusus admin untuk meninjau daftar pendaftaran akun baru (*Mahasiswa*, *PJ Kelas*, *Dosen*) beserta shortcut **3 Kartu Foto Denah Gedung**, **Panel Chat**, dan **Panel Setting Profile**. |
-| `pages/admin/review.html` | **Halaman Review Booking Admin**. Halaman tinjauan riwayat & pengajuan peminjaman ruangan lintas gedung lengkap dengan **3 Kartu Foto Denah Gedung**, **Panel Chat**, dan **Panel Setting Profile**. |
+| `pages/admin/admin-dev.html` | **Dashboard Utama AdminDev**. Berisi **5 Kartu Statistik** (`Total Chat`, `Unread`, `Reading`, `Sistem AI`, `User Online`), split layout **Card Hitam Manajemen Role Access** + **Card Denah Gedung**, **2 Kartu Bawah** (*Pengajuan Booking* & *Import Jadwal*), serta tampilan Mobile (sticky header + AI toggle, sheet *Managemen*, BottomNav 5 tab). |
+| `pages/admin/role-access.html` | **Konfigurasi Role Akses**. Tabel hak akses (`No/Role/C/R/U/D/Status/Aksi`) dengan switch status aktif/nonaktif dan dukungan scroll/extend responsif. |
+| `pages/admin/accounts.html` | **Manajemen Akun**. Tab *Pengajuan Akun* & *Akun Terdaftar*, search, filter role, RoleBadge, serta tombol Lock/Edit/Hapus. |
+| `pages/admin/relasi-mk.html` | **Manajemen Relasi Mata Kuliah**. Checkbox massal, live search dosen/PJ/matkul, serta modal tambah/edit relasi (`relasi-modal.js`). |
+| `pages/admin/bookings.html` | **Pengajuan Booking Admin**. Badge *Mode: View-Only*, 8 pill filter status, search, tombol *Ekspor Excel*, dan tabel/kartu monitoring booking. |
+| `pages/admin/import-jadwal.html` | **Import Jadwal Resmi SIAKAD**. Unduh template, dropzone upload, checkbox hapus dummy, filter hari, dan tabel jadwal. |
+| `pages/admin/chat.html` | **Chat Room & Bless Chat AdminDev**. Daftar room `Unreading`/`Reading`/`Bless Chat`, toggle Auto-Response AI, Mode Hapus massal, dan modal **Bless Chat** berlatar blur. |
+| `pages/admin/profile.html` | **Profil AdminDev**. Kartu informasi admin, *Akses & Menu*, card *Notifikasi Web Push*, dan tombol Keluar Akun. |
+| `pages/admin/registration.html` | **Halaman Verifikasi Registrasi Akun** *(pendukung/lama)*. Tinjauan pendaftaran akun baru lengkap dengan **3 Kartu Denah**, **Panel Chat**, dan **Panel Profile**. |
+| `pages/admin/review.html` | **Halaman Review Booking Admin** *(pendukung/lama)*. Tinjauan riwayat & pengajuan peminjaman ruangan lengkap dengan **3 Kartu Denah**, **Panel Chat**, dan **Panel Profile**. |
 
 #### 7) Portal Admin Gedung (`pages/admin-gedung/`)
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
@@ -206,18 +218,18 @@ WebDesSiRuang/
 | File | Fungsi & Rincian Lengkap Isi Halaman (Seksi, Card, Fitur, & Navigasi) |
 |---|---|
 | `pages/denah/le/index.html` | **Pemilih Lantai Gedung LE**. Berisi tombol *Kembali* (mengingat halaman/tab asal), judul & deskripsi Gedung L Rumpun Elektro, serta **4 Kartu Lantai Berlekuk** (*Lantai 1* – *Lantai 4*) dengan foto pratinjau `PilihLantaiLElektro/` dan ikon panah. |
-| `pages/denah/le/lantai1.html` | **Denah Interaktif Gedung LE Lantai 1**. Berisi header lantai, filter tanggal & jam, SVG denah arsitektural Lantai 1 (klik ruangan), legenda 5 status ruangan, serta panel **5-Step Roomflow** (*1. Denah* → *2. Jadwal* → *3. Fasilitas + Viewer 3D GLB* → *4. Lokasi* → *5. Booking*). |
+| `pages/denah/le/lantai1.html` | **Denah Interaktif Gedung LE Lantai 1**. Berisi header lantai, filter tanggal & jam, SVG denah Lantai 1 (`700 × 400`, radius luar `24px`), legenda 5 status ruangan, dan tombol navigasi ke alur **5-Step Roomflow** (`L1/jadwal.html`). |
 | `pages/denah/le/lantai2.html` | **Denah Interaktif Gedung LE Lantai 2**. Struktur identik dengan `lantai1.html` menggunakan data SVG & ruangan khusus Gedung LE Lantai 2 (`le_2.js`). |
 | `pages/denah/le/lantai3.html` | **Denah Interaktif Gedung LE Lantai 3**. Struktur identik dengan `lantai1.html` menggunakan data SVG & ruangan khusus Gedung LE Lantai 3 (`le_3.js`). |
 | `pages/denah/le/lantai4.html` | **Denah Interaktif Gedung LE Lantai 4**. Struktur identik dengan `lantai1.html` menggunakan data SVG & ruangan khusus Gedung LE Lantai 4 (`le_4.js`). |
 | `pages/denah/ls/index.html` | **Pemilih Lantai Gedung LS**. Berisi tombol *Kembali* (mengingat halaman/tab asal), judul & deskripsi Gedung L Rumpun Sipil, serta **4 Kartu Lantai Berlekuk** (*Lantai 1* – *Lantai 4*). |
-| `pages/denah/ls/lantai1.html` | **Denah Interaktif Gedung LS Lantai 1**. Berisi header lantai, filter tanggal & jam, SVG denah arsitektural Gedung LS Lantai 1 (`ls_1.js`), legenda 5 status, dan panel **5-Step Roomflow** + Viewer 3D GLB. |
+| `pages/denah/ls/lantai1.html` | **Denah Interaktif Gedung LS Lantai 1**. Berisi header lantai, filter tanggal & jam, SVG denah Lantai 1 (`ls_1.js`, `700 × 400`, radius luar `24px`), legenda 5 status, dan navigasi ke **5-Step Roomflow** (`L1/jadwal.html`). |
 | `pages/denah/ls/lantai2.html` | **Denah Interaktif Gedung LS Lantai 2**. Struktur identik dengan `ls/lantai1.html` menggunakan data SVG & ruangan khusus Gedung LS Lantai 2 (`ls_2.js`). |
 | `pages/denah/ls/lantai3.html` | **Denah Interaktif Gedung LS Lantai 3**. Struktur identik dengan `ls/lantai1.html` menggunakan data SVG & ruangan khusus Gedung LS Lantai 3 (`ls_3.js`). |
 | `pages/denah/ls/lantai4.html` | **Denah Interaktif Gedung LS Lantai 4**. Struktur identik dengan `ls/lantai1.html` menggunakan data SVG & ruangan khusus Gedung LS Lantai 4 (`ls_4.js`). |
 | `pages/denah/sfd/index.html` | **Pemilih Lantai Gedung SFD**. Berisi tombol *Kembali* (mengingat halaman/tab asal), judul & deskripsi Gedung SFD Tower A, serta **2 Kartu Lantai Berlekuk** (*Lantai 3* & *Lantai 8*) dengan foto `PilihLantaiSFD/`. |
-| `pages/denah/sfd/lantai3.html` | **Denah Interaktif Gedung SFD Lantai 3 (Versi Utama 1:1)**. Berisi header + switcher *Mode Gelap / Mode Terang*, kontrol tanggal & filter jam, SVG denah interaktif (hover putih, panah rute lokasi hitam, penanda *You Are Here*), legenda 5 status, serta **5-Step Roomflow** lengkap (*Denah*, *Jadwal*, *Fasilitas + 3D GLB*, *Lokasi & Rute*, *Booking + Halaman Status Menunggu Persetujuan Dosen*). |
-| `pages/denah/sfd/lantai8.html` | **Denah Interaktif Gedung SFD Lantai 8**. Berisi header lantai, filter tanggal & jam, SVG denah Gedung SFD Lantai 8 (`sfd_8.js`), legenda 5 status, serta link ke alur **5-Step Roomflow** (`L8/`). |
+| `pages/denah/sfd/lantai3.html` | **Denah Interaktif Gedung SFD Lantai 3 (Versi Utama 1:1)**. Berisi header + switcher *Mode Gelap / Mode Terang*, filter tanggal & jam, SVG denah interaktif (`700 × 400`, radius luar `40px`, penanda *You Are Here*), legenda 5 status, dan navigasi ke **5-Step Roomflow** (`L3/`). |
+| `pages/denah/sfd/lantai8.html` | **Denah Interaktif Gedung SFD Lantai 8**. Berisi header lantai, filter tanggal & jam, SVG denah Gedung SFD Lantai 8 (`sfd_8.js`, `700 × 400`, radius luar `40px`), legenda 5 status, serta link ke alur **5-Step Roomflow** (`L8/`). |
 | `pages/denah/<gedung>/L<lantai>/jadwal.html`, `fasilitas.html`, `lokasi.html`, `booking.html` *(40 file)* | **Halaman 5-Step Room Flow Terpisah** (untuk `sfd/L3`, `sfd/L8`, `le/L1..L4`, `ls/L1..L4`). Memecah langkah *Jadwal* (timeline 08.00–17.00), *Fasilitas* (akordeon + Viewer 3D `Ruang805SFD.glb`), *Lokasi* (peta rute *You Are Here*), dan *Booking* (form SKS + modal status persetujuan dosen) menjadi halaman HTML terpisah dengan rute bersih per lantai (`?room=<kode>`). |
 
 ---
@@ -227,7 +239,7 @@ WebDesSiRuang/
 | File | Cakupan & Rincian Isi Styling |
 |---|---|
 | `css/reset.css` | Reset margin/padding bawaan browser, `box-sizing: border-box`, normalisasi gambar, link, dan tipografi dasar. |
-| `css/variables.css` | Token desain global: warna utama (`#183449`, `#588CBC`, `#F8FAFB`), status ruangan, font `Plus Jakarta Sans`, radius, bayangan, dan kurva easing. |
+| `css/variables.css` | Token desain global: warna utama (`#183449`, `#588CBC`, `#F8FAFB`), status ruangan, font `Geom`, `Fasthand` (aksen landing), dan `Plus Jakarta Sans`, radius, bayangan, serta kurva easing. |
 | `css/animations.css` | Keyframe dan class animasi untuk **AppLoader** (`.pl-*` tirai batik) serta efek kemunculan elemen saat scroll (`.reveal`). |
 | `css/components.css` | Komponen UI bersama: progress bar atas, tombol standar/outline, badge status, dan gaya dasar navbar landing. |
 | `css/landing.css` | Layout & styling Loading Screen (`index.html`) dan Landing Page (`landing.html`): Hero, Data Real-Time slider, Showcase Video, Masalah yang Diselesaikan, Fitur Utama, Cara Kerja, dan Footer. |
@@ -239,12 +251,12 @@ WebDesSiRuang/
 | `css/dosen.css` | Styling khusus Role Dosen: `.dos-stats-grid`, `.dos-quick-banner`, `.dos-app-header`, `.dos-tabs`, dan `.dos-booking-card`. |
 | `css/admin.css` | Styling khusus AdminDev: 5 stat card (`.ad-stat-grid` responsif 6-kolom/5-kolom), `.ad-home-split`, `.ad-black-card`, tabel 5 halaman Manajemen, `.ad-btn-excel`, `.ad-search`, dan `#admin-bless-modal` (backdrop blur + animasi popup). |
 | `css/denah.css` | Styling halaman pemilih lantai per gedung (`le/index`, `ls/index`, `sfd/index`): header kembali, grid kartu lantai berlekuk, dan pratinjau foto. |
-| `css/sfd-floor.css` | Styling halaman denah lantai interaktif: grid 3-kolom, tombol mode gelap/terang, legenda status, panel 5-Step Roomflow, halaman menunggu persetujuan, dan kontainer 3D GLB. |
+| `css/sfd-floor.css` | Styling halaman denah lantai & 5-Step Room Flow: grid 3-kolom, filter bar sejajar `700px`, bingkai peta `700 × 400` (`40px` SFD & `24px` LE/LS via `.is-lels-frame`), mode gelap/terang, legenda status, panel jadwal/fasilitas/lokasi/booking, dan kontainer 3D GLB. |
 | `css/mobile-nav.css` | Styling Tablet (`1024px–1359px`) & Mobile (`< 1024px`): BottomNav SVG berlekuk + FAB melayang `#183449`, Popup Menu Manajemen spring, curved mobile header, halaman Mobile Home/Denah/Chatlist/Booking/Manajemen, dan guard anti-overflow. |
 
 ---
 
-### C. Script JavaScript (`29 File` di `js/` — Disortir Per Subfolder)
+### C. Script JavaScript (`31 File` di `js/` — Disortir Per Subfolder)
 
 | Subfolder | File | Fungsi & Rincian Logika |
 |---|---|---|
@@ -265,8 +277,9 @@ WebDesSiRuang/
 | `js/pages/` | `auth.js` | Logika AuthSlider (Login ↔ Sign Up), switcher role daftar, validasi Captcha penjumlahan, dan redirect ke halaman role terkait. |
 | `js/pages/` | `dashboard.js` | Controller Dashboard (`PJ`, `Dosen`, `AdminDev`, `Admin Gedung`): navigasi tab, **`navHistory` stack & `popstate` Back**, live search & filter (Akun, Relasi MK, Booking, SIAKAD), Mode Hapus chat, persetujuan Dosen, serta modal **Bless Chat**. |
 | `js/pages/` | `denah.js` | Handler interaksi klik dasar elemen ruangan pada SVG denah standar. |
-| `js/pages/` | `floor-view.js` | Controller universal halaman denah lantai (`le`, `ls`, `sfd/lantai8`): 5-Step Roomflow, filter tanggal/jam, zoom/pan denah, dan Viewer 3D GLB. |
+| `js/pages/` | `floor-view.js` | Controller universal halaman denah lantai (`le`, `ls`, `sfd/lantai8`): filter tanggal/jam, zoom/pan denah, class `.is-lels-frame` untuk LE/LS, dan navigasi ke `L<lantai>/jadwal.html`. |
 | `js/pages/` | `landing.js` | Controller Landing Page: tab gedung, slider data real-time, carousel testimoni, dan interaksi peta kampus. |
+| `js/pages/` | `relasi-modal.js` | Controller modal tambah dan edit relasi mata kuliah pada halaman Admin Dev (`relasi-mk.html`). |
 | `js/pages/` | `room-flow.js` | Controller 4 halaman 5-Step Room Flow (`L<lantai>/{jadwal,fasilitas,lokasi,booking}.html`) yang membaca rute gedung & lantai otomatis dan memuat data lantai terkait. |
 | `js/pages/` | `sfd-l3.js` | Controller khusus SFD Lantai 3: toggle mode gelap/terang, interaksi pilih ruangan denah, dan navigasi ke `./L3/jadwal.html`. |
 | `js/pages/` | `user.js` | Controller khusus Role User (`pages/user/index.html`): switch panel, room chat, simulasi kirim pesan, modal template/admin gedung, dan `navHistory` Back. |

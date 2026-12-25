@@ -44,7 +44,7 @@ window.SiRuangLandingData = (function () {
         src: 'assets/SolusiMasalah/1.png',
         role: 'PJ Kelas',
         focusX: 50,
-        quote: '“Dulu harus keliling gedung cuma buat cari ruang kosong. Sekarang tinggal buka SiRuang dan langsung tahu mana yang tersedia.”',
+        quote: '“Mahasiswa dan PJ kelas masih kesulitan memastikan ketersediaan ruang kelas. Pengecekan langsung memakan waktu, terutama pada pagi hari sementara perubahan ruangan dapat mengganggu jalannya perkualiahan”',
       },
       {
         src: 'assets/SolusiMasalah/2.png',

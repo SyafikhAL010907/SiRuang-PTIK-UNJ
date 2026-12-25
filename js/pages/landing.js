@@ -281,7 +281,6 @@
                 '<img src="' + item.src + '" alt="Foto testimoni ' + (i + 1) + '" draggable="false" class="carousel-img" style="object-position:' + item.focusX + '% top" />' +
               '</div>' +
               '<p class="carousel-quote">' + item.quote + '</p>' +
-              '<p class="carousel-role">— ' + item.role + '</p>' +
             '</div>'
           );
         })

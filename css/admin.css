@@ -1443,6 +1443,7 @@
   -webkit-appearance: none;
   width: 18px;
   height: 18px;
+  vertical-align: middle;
   border: 1px solid var(--slate-300);
   border-radius: 5px;
   background: var(--color-white);

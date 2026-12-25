@@ -15,6 +15,7 @@
     var toSignupBtn = document.getElementById('overlay-to-signup');
     var toLoginBtn = document.getElementById('overlay-to-login');
     var mobileTabs = document.querySelectorAll('[data-mobile-auth]');
+    var switchLinks = document.querySelectorAll('[data-auth-switch]');
 
     var loginForm = document.getElementById('login-form');
     var signupForm = document.getElementById('signup-form');
@@ -28,22 +29,70 @@
     var captchaRefreshBtn = document.getElementById('captcha-refresh-btn');
     var captchaAnswer = 0;
 
-    function setMode(mode) {
+    var loginPane = document.querySelector('.auth-form-pane--login');
+    var signupPane = document.querySelector('.auth-form-pane--signup');
+    var formsStage = document.querySelector('.auth-forms-stage');
+    var mobileHeroTitle = document.getElementById('auth-mobile-hero-title');
+    var mobileHeroSub = document.getElementById('auth-mobile-hero-sub');
+
+    function setMode(mode, pushHistory) {
       if (!card) return;
       var isSignup = mode === 'signup';
       card.classList.toggle('is-right-active', isSignup);
+      if (formsStage) formsStage.scrollTop = 0;
+      if (loginPane) loginPane.setAttribute('aria-hidden', String(isSignup));
+      if (signupPane) signupPane.setAttribute('aria-hidden', String(!isSignup));
+      if (mobileHeroTitle) {
+        mobileHeroTitle.innerHTML = isSignup
+          ? 'Daftar Akun'
+          : 'Selamat Datang Di <span class="auth-mobile-hero-brand">SiRuang</span>';
+      }
+      if (mobileHeroSub) {
+        mobileHeroSub.textContent = isSignup
+          ? 'Pendaftaran akun baru memerlukan persetujuan admin.'
+          : 'Masuk menggunakan NIM, NIP, atau Email Anda.';
+      }
       mobileTabs.forEach(function (t) {
         t.classList.toggle('is-active', t.getAttribute('data-mobile-auth') === mode);
       });
+      document.title = isSignup ? 'Daftar Akun — SiRuang' : 'Masuk — SiRuang';
+      if (pushHistory && window.history && window.history.pushState) {
+        var targetUrl = isSignup ? './signup.html' : './login.html';
+        if (!window.location.pathname.endsWith(isSignup ? '/signup.html' : '/login.html')) {
+          window.history.pushState({ authMode: mode }, '', targetUrl);
+        }
+      }
       showError('');
     }
 
-    if (toSignupBtn) toSignupBtn.addEventListener('click', function () { setMode('signup'); });
-    if (toLoginBtn) toLoginBtn.addEventListener('click', function () { setMode('login'); });
-    mobileTabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        setMode(t.getAttribute('data-mobile-auth'));
+    if (toSignupBtn) {
+      toSignupBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        setMode('signup', true);
       });
+    }
+    if (toLoginBtn) {
+      toLoginBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        setMode('login', true);
+      });
+    }
+    mobileTabs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        setMode(t.getAttribute('data-mobile-auth'), true);
+      });
+    });
+    switchLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setMode(a.getAttribute('data-auth-switch'), true);
+      });
+    });
+
+    window.addEventListener('popstate', function () {
+      var isSignupPath = window.location.pathname.toLowerCase().endsWith('/signup.html');
+      setMode(isSignupPath ? 'signup' : 'login', false);
     });
 
     function showError(msg) {
@@ -158,7 +207,7 @@
           window.SiRuangUI.showToast('Simulasi pendaftaran berhasil! Silakan masuk dengan akun demo.');
         }
         setTimeout(function () {
-          window.location.href = './login.html';
+          setMode('login', true);
         }, 500);
       });
     }
